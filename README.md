@@ -1,9 +1,9 @@
-# CalmBiz
+# CalmBiz (CalmTeams by CalmCampus)
 
 [![CI](https://github.com/CalmCampus-FV/CalmBiz/actions/workflows/ci.yml/badge.svg)](https://github.com/CalmCampus-FV/CalmBiz/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-Company demos and prototypes for **CalmCampus**, a weekly wellbeing check-in that takes less than a minute and keeps every answer on the phone. This repository is for staff wellbeing demos aimed at employers. There are no company demos yet.
+Company demos and prototypes for **CalmTeams by CalmCampus**, the companies side of CalmCampus: a weekly wellbeing check-in that takes less than a minute and keeps every answer on the phone. This repository is for staff wellbeing demos aimed at employers. There are no company demos yet.
 
 > We are students, not medical professionals. CalmCampus does not diagnose or treat. If you need help, we strongly suggest a doctor, your occupational health service or another support service. If you are in crisis, contact your local emergency number or a crisis line.
 
