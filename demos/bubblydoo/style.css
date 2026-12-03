@@ -22,6 +22,10 @@ a { color: var(--sage); text-underline-offset: 2px; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--sage); outline-offset: 2px; }
 
 .wrap { max-width: 64rem; margin: 0 auto; padding: 2.5rem 1.25rem 2rem; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); padding: .15rem; flex: none; }
+.lang button { font: inherit; font-size: .85rem; font-weight: 650; letter-spacing: .04em; color: var(--muted); background: none; border: 0; border-radius: 999px; padding: .3rem .75rem; cursor: pointer; }
+.lang button[aria-pressed="true"] { color: #fff; background: var(--sage); }
 .eyebrow {
   margin: 0;
   font-size: .8rem;
@@ -119,21 +123,9 @@ h2 { font-size: 1.25rem; margin: 2rem 0 .5rem; }
 .links button { font: inherit; color: var(--sage); background: none; border: 0; padding: .2rem; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 
 .card { margin: .6rem 0; padding: .8rem .9rem; border: 1px solid var(--line); border-radius: .8rem; background: #fff; }
-.placeholder-list { list-style: none; padding: 0 !important; }
-.placeholder-list li { margin: .45rem 0; padding: .6rem .75rem; border: 1px dashed var(--line); border-radius: .7rem; background: #fff; }
-.tag {
-  display: inline-block;
-  margin-left: .35rem;
-  padding: 0 .45rem;
-  border-radius: 999px;
-  font-size: .72rem;
-  font-weight: 650;
-  letter-spacing: .03em;
-  text-transform: uppercase;
-  color: var(--muted);
-  background: var(--cream-deep);
-  vertical-align: .1em;
-}
+.support-list { list-style: none; padding: 0 !important; }
+.support-list li { margin: .45rem 0; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: .7rem; background: #fff; }
+.support-list li.emergency { border-color: var(--sage); }
 .emergency { font-weight: 600; }
 .saved { font-size: .85rem; color: var(--sage); font-weight: 600; }
 .weeks { list-style: none; padding: 0 !important; }
@@ -156,3 +148,4 @@ footer p { margin: .4rem 0; max-width: 44rem; }
 .disclaimer { color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+.view h2[tabindex="-1"]:focus { outline: none; }

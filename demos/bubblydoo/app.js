@@ -1,23 +1,22 @@
 // CalmTeams by CalmCampus: BubblyDoo check-in demo.
 // Everything stays in this browser's localStorage. Nothing is sent anywhere.
-// English only for now; a Dutch (NL) toggle can come later.
+// All text comes from i18n.js (English / Dutch).
 (function () {
   "use strict";
 
   var KEY = "calmteams-bubblydoo-weeks";
-  var QUESTIONS = [
-    { text: "This week, has your sleep been worse than usual?", short: "Your sleep has been worse than usual" },
-    { text: "Have you struggled to plan or organise your work?", short: "You struggled to plan or organise your work" },
-    { text: "Have you found it hard to get started on work you usually manage?", short: "It was hard to get started on work you usually manage" },
-    { text: "Have you been avoiding colleagues, meetings or plans more than usual?", short: "You avoided colleagues, meetings or plans more than usual" }
-  ];
+  var COUNT = 4;
+  var t = window.CalmI18n.t;
 
   var answers = [];
   var index = 0;
+  var current = "welcome";
+  var deleted = false;
 
   function $(id) { return document.getElementById(id); }
 
   function show(name) {
+    current = name;
     var views = document.querySelectorAll(".view");
     for (var i = 0; i < views.length; i++) views[i].hidden = views[i].id !== "v-" + name;
     if (name === "weeks") renderWeeks();
@@ -46,13 +45,20 @@
   function weekLabel(iso) {
     var p = iso.split("-");
     var d = new Date(+p[0], +p[1] - 1, +p[2]);
-    return "Week of " + d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+    var date = d.toLocaleDateString(window.CalmI18n.locale(), { day: "numeric", month: "long", year: "numeric" });
+    return t("weeks.label", { date: date });
+  }
+
+  function yesShorts(list) {
+    var out = [];
+    for (var i = 0; i < COUNT; i++) if (list && list[i] === "yes") out.push(t("q" + (i + 1) + ".short"));
+    return out;
   }
 
   function renderQuestion() {
-    $("q-progress").textContent = "Question " + (index + 1) + " of " + QUESTIONS.length;
-    $("q-bar").style.width = ((index + 1) / QUESTIONS.length * 100) + "%";
-    $("q-text").textContent = QUESTIONS[index].text;
+    $("q-progress").textContent = t("q.progress", { n: index + 1, total: COUNT });
+    $("q-bar").style.width = ((index + 1) / COUNT * 100) + "%";
+    $("q-text").textContent = t("q" + (index + 1));
   }
 
   function finish() {
@@ -68,21 +74,18 @@
   function renderNudge() {
     var box = $("nudge-summary");
     box.textContent = "";
-    var yes = QUESTIONS.filter(function (q, i) { return answers[i] === "yes"; });
+    var yes = yesShorts(answers);
     var p = document.createElement("p");
+    p.textContent = t(yes.length ? "nudge.yes" : "nudge.none");
+    box.appendChild(p);
     if (yes.length) {
-      p.textContent = "Here is what you answered yes to this week.";
-      box.appendChild(p);
       var ul = document.createElement("ul");
-      yes.forEach(function (q) {
+      yes.forEach(function (s) {
         var li = document.createElement("li");
-        li.textContent = q.short;
+        li.textContent = s;
         ul.appendChild(li);
       });
       box.appendChild(ul);
-    } else {
-      p.textContent = "You did not answer yes to any question this week.";
-      box.appendChild(p);
     }
   }
 
@@ -97,22 +100,24 @@
       when.className = "when";
       when.textContent = weekLabel(w.week);
       li.appendChild(when);
-      var yes = QUESTIONS.filter(function (q, i) { return w.answers && w.answers[i] === "yes"; });
+      var yes = yesShorts(w.answers);
       var detail = document.createElement("span");
       detail.textContent = yes.length
-        ? "You answered yes to: " + yes.map(function (q) { return q.short.charAt(0).toLowerCase() + q.short.slice(1); }).join("; ") + "."
-        : "You did not answer yes to any question.";
+        ? t("weeks.yes", { list: yes.map(function (s) { return s.charAt(0).toLowerCase() + s.slice(1); }).join("; ") })
+        : t("weeks.none");
       li.appendChild(detail);
       ul.appendChild(li);
     });
     $("delete-step1").hidden = list.length === 0;
     $("delete-step2").hidden = true;
+    $("delete-status").textContent = deleted ? t("delete.done") : "";
   }
 
   document.addEventListener("click", function (e) {
     var go = e.target.closest("[data-go]");
     if (go) {
       var target = go.getAttribute("data-go");
+      deleted = false;
       $("delete-status").textContent = "";
       if (target === "start") {
         answers = [null, null, null, null];
@@ -131,8 +136,19 @@
     if (ans) {
       var value = ans.getAttribute("data-answer");
       answers[index] = value === "skip" ? null : value;
-      if (index < QUESTIONS.length - 1) { index++; renderQuestion(); }
+      if (index < COUNT - 1) { index++; renderQuestion(); }
       else { finish(); }
+    }
+  });
+
+  // Re-render the screen in view when the language changes.
+  document.addEventListener("calm-langchange", function () {
+    if (current === "question") renderQuestion();
+    if (current === "nudge") renderNudge();
+    if (current === "weeks") {
+      var asking = !$("delete-step2").hidden;
+      renderWeeks();
+      if (asking) { $("delete-step1").hidden = true; $("delete-step2").hidden = false; }
     }
   });
 
@@ -147,7 +163,7 @@
   });
   $("delete-yes").addEventListener("click", function () {
     try { localStorage.removeItem(KEY); } catch (e) { /* nothing to delete */ }
+    deleted = true;
     renderWeeks();
-    $("delete-status").textContent = "Everything is deleted from this phone.";
   });
 })();
