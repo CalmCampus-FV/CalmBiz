@@ -1,6 +1,6 @@
-# CalmBiz
+# CalmBiz (CalmTeams by CalmCampus)
 
-CalmBiz holds the CalmCampus demos and prototypes for companies (staff wellbeing, aimed at employers). It is new: there are no company demos yet. University demos live in [CalmCampus-FV/CalmUni](https://github.com/CalmCampus-FV/CalmUni), the website (including [cc.braunf.com/companies/](https://cc.braunf.com/companies/)) in [CalmCampus-FV/CalmWeb](https://github.com/CalmCampus-FV/CalmWeb), the iOS app in [CalmCampus-FV/CalmApp](https://github.com/CalmCampus-FV/CalmApp), and the research and design archive in [CalmCampus-FV/CalmCampus](https://github.com/CalmCampus-FV/CalmCampus).
+CalmBiz holds the demos and prototypes for **CalmTeams by CalmCampus**, the companies side of CalmCampus (staff wellbeing, aimed at employers). It is new: there are no company demos yet. University demos live in [CalmCampus-FV/CalmUni](https://github.com/CalmCampus-FV/CalmUni), the website (including the CalmTeams page, [calmcampus.app/companies/](https://calmcampus.app/companies/)) in [CalmCampus-FV/CalmWeb](https://github.com/CalmCampus-FV/CalmWeb), the iOS app in [CalmCampus-FV/CalmApp](https://github.com/CalmCampus-FV/CalmApp), and the research and design archive in [CalmCampus-FV/CalmCampus](https://github.com/CalmCampus-FV/CalmCampus).
 
 ## Layout
 
