@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- English only for now. A Dutch (NL) language toggle can come later. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>CalmTeams by CalmCampus: weekly check-in demo, prepared for BubblyDoo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">CalmTeams by CalmCampus</p>
+      <p class="prepared">Prepared for BubblyDoo</p>
+    </header>
+
+    <main class="layout">
+      <section>
+        <h1>A weekly check-in, as it could look for BubblyDoo's team</h1>
+        <p class="note"><strong>This is a demo.</strong> It is not an official BubblyDoo app and not a product in use at BubblyDoo. It shows how a weekly staff check-in from CalmTeams by CalmCampus could look.</p>
+        <p class="lead">Try it in the phone. Four yes/no questions, each one can be skipped, and it takes less than a minute.</p>
+        <ol class="steps">
+          <li>Start the check-in.</li>
+          <li>Answer or skip four questions about this past week.</li>
+          <li>See a private overview with places to go if you want to talk to someone.</li>
+          <li>Check the privacy screen, your weeks, and delete everything.</li>
+        </ol>
+        <p class="muted">In this demo, your answers are kept in this browser's local storage on this device. Nothing is sent anywhere.</p>
+        <p><a href="for-ceo.html">For the CEO</a></p>
+      </section>
+
+      <div class="phone-col">
+        <div class="phone" aria-label="Phone preview of the check-in">
+          <div class="screen">
+            <div class="notch" aria-hidden="true"></div>
+
+            <section class="view" id="v-welcome" aria-labelledby="h-welcome">
+              <p class="app-name">CalmTeams by CalmCampus</p>
+              <h2 id="h-welcome">Your weekly check-in</h2>
+              <p>A weekly check-in that takes less than a minute. Every answer stays on the phone.</p>
+              <div class="spacer"></div>
+              <button class="btn primary" type="button" data-go="start">Start</button>
+              <div class="links">
+                <button type="button" data-go="privacy">Privacy</button>
+                <button type="button" data-go="weeks">Your weeks</button>
+              </div>
+            </section>
+
+            <section class="view" id="v-question" aria-labelledby="h-question" hidden>
+              <p class="progress" id="q-progress">Question 1 of 4</p>
+              <div class="bar" aria-hidden="true"><span id="q-bar"></span></div>
+              <h2 id="h-question">This past week</h2>
+              <p class="question" id="q-text" aria-live="polite"></p>
+              <div class="spacer"></div>
+              <div class="row">
+                <button class="btn primary" type="button" data-answer="yes">Yes</button>
+                <button class="btn primary" type="button" data-answer="no">No</button>
+              </div>
+              <button class="btn" type="button" data-answer="skip">Skip this question</button>
+              <button class="btn quiet" type="button" data-go="back">Back</button>
+            </section>
+
+            <section class="view" id="v-nudge" aria-labelledby="h-nudge" hidden>
+              <p class="app-name">This week</p>
+              <h2 id="h-nudge">Thank you</h2>
+              <div id="nudge-summary"></div>
+              <p>If you want to talk to someone, these are places you can go. This is not a diagnosis, and you do not have to.</p>
+              <ul class="placeholder-list">
+                <li>Your manager <span class="tag">Placeholder</span></li>
+                <li>HR <span class="tag">Placeholder</span></li>
+                <li>A doctor <span class="tag">Placeholder</span></li>
+                <li>An external support line <span class="tag">Placeholder</span></li>
+              </ul>
+              <p class="muted">Placeholders: BubblyDoo would choose what goes here. No real contacts are shown in this demo.</p>
+              <p class="emergency">In an emergency, call 112.</p>
+              <p class="saved">Saved on this phone only.</p>
+              <button class="btn primary" type="button" data-go="welcome">Done</button>
+              <div class="links">
+                <button type="button" data-go="privacy">Privacy</button>
+                <button type="button" data-go="weeks">Your weeks</button>
+              </div>
+            </section>
+
+            <section class="view" id="v-privacy" aria-labelledby="h-privacy" hidden>
+              <p class="app-name">Privacy</p>
+              <h2 id="h-privacy">Your answers are yours</h2>
+              <p><strong>Answers stay on the phone. BubblyDoo sees none of them. No answers, no scores, no usage data.</strong></p>
+              <ul>
+                <li>Your answers are stored only on this device and never sent to BubblyDoo or to us.</li>
+                <li>No account, no analytics, no trackers.</li>
+                <li>You can delete everything at any time.</li>
+              </ul>
+              <p class="muted">If you back up your iPhone, the backup may include app data, like any other app. CalmCampus never receives a copy.</p>
+              <div class="spacer"></div>
+              <button class="btn" type="button" data-go="weeks">Your weeks and delete everything</button>
+              <button class="btn quiet" type="button" data-go="welcome">Back to start</button>
+            </section>
+
+            <section class="view" id="v-weeks" aria-labelledby="h-weeks" hidden>
+              <p class="app-name">Optional</p>
+              <h2 id="h-weeks">Your weeks</h2>
+              <p class="muted">Only on this phone. Shown so you can look back if you want to.</p>
+              <ul class="weeks" id="weeks-list"></ul>
+              <p id="weeks-empty" hidden>Nothing saved yet.</p>
+              <div class="spacer"></div>
+              <div id="delete-step1">
+                <button class="btn danger" type="button" id="delete-ask">Delete everything</button>
+              </div>
+              <div id="delete-step2" hidden>
+                <p><strong>Delete every saved week from this phone?</strong> This cannot be undone.</p>
+                <div class="row">
+                  <button class="btn danger primary" type="button" id="delete-yes">Delete</button>
+                  <button class="btn" type="button" id="delete-no">Cancel</button>
+                </div>
+              </div>
+              <p class="status" id="delete-status" role="status"></p>
+              <button class="btn quiet" type="button" data-go="welcome">Back to start</button>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>CalmTeams by CalmCampus is made by Florian Braùn and Hélène David, founders. Contact: <a href="mailto:contact@calmcampus.app">contact@calmcampus.app</a>. More at <a href="https://calmcampus.app/companies/">calmcampus.app/companies</a>.</p>
+      <p class="disclaimer">We are students, not medical professionals. CalmCampus does not diagnose or treat. If you need help, we strongly suggest a doctor, your occupational health service or another support service. If you are in crisis, contact your local emergency number.</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

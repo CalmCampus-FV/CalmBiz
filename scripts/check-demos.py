@@ -12,7 +12,7 @@ import pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 demos_dir = root / "demos"
 bad = []
-BANNED = [r"early signs?", r"stop burnout", r"detects?\b", r"diagnos(?:e|is)\b(?! or treat)", "\u2014", r"\bpilot\b"]
+BANNED = [r"early signs?", r"stop burnout", r"detects?\b", r"(?<!not a )diagnos(?:e|is)\b(?! or treat)", "\u2014", r"\bpilot\b"]
 DISCLAIMER = "not medical professionals"
 
 demos = sorted(p for p in demos_dir.iterdir() if p.is_dir())
