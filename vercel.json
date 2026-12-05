@@ -5,7 +5,7 @@
   "buildCommand": "python3 scripts/check-demos.py",
   "outputDirectory": "demos",
   "trailingSlash": true,
-  "cleanUrls": true,
+  "cleanUrls": false,
   "headers": [
     {
       "source": "/",
