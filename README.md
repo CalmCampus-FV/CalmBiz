@@ -11,14 +11,14 @@ Company demos and prototypes for **CalmCampus**, a weekly wellbeing check-in tha
 
 | Path | What it is |
 |---|---|
-| [`demos/`](demos/) | One folder per company demo (none yet), plus the root landing page published to GitHub Pages |
+| [`demos/`](demos/) | One folder per company demo (none yet), plus the root landing page published on Vercel |
 | [`scripts/check-demos.py`](scripts/check-demos.py) | The check CI runs on every demo |
 
 Rules for demos and wording are in [AGENTS.md](AGENTS.md).
 
 ## Where it runs
 
-`demos/` is published as this repo's own GitHub Pages site on every push to `main`: live at [biz.calmcampus.app](https://biz.calmcampus.app/) (HTTPS enforced; `calmcampus-fv.github.io/CalmBiz/` redirects there).
+`demos/` is published on Vercel on every push to `main`: live at [biz.calmcampus.app](https://biz.calmcampus.app/). The project is configured in [`vercel.json`](vercel.json): the build runs `python3 scripts/check-demos.py` (a failing check blocks the deploy) and the output directory is `demos/`.
 
 ## Related repositories
 
