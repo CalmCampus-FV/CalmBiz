@@ -85,7 +85,9 @@
       "delete.done": "Alles is gewist van deze telefoon.",
       "footer.disclaimer": "We zijn geen medische professionals en we raden je sterk aan om met een arts of een hulpdienst te praten als je het moeilijk hebt.",
       "footer.more": "We zijn studenten. CalmCampus stelt geen diagnose en behandelt niet. Ben je in crisis, bel dan 112.",
-      "footer.made": "CalmCampus is een studentenprototype van Florian Braùn en Hélène David, Leuven."
+      "footer.made": "CalmCampus is een studentenprototype van Florian Braùn en Hélène David, Leuven.",
+      "about.h": "Wie we zijn",
+      "about.p": "CalmCampus is gebouwd door twee studenten-oprichters, Florian Braùn (Toegepaste Informatica, AI & Data Engineering, UCLL) en Hélène David. Finalist van de KICK Challenge 2026 (KU Leuven). Het is een studentenprototype, zonder klanten of resultaten.",
     },
 
     fr: {
@@ -165,7 +167,9 @@
       "delete.done": "Tout a été effacé de ce téléphone.",
       "footer.disclaimer": "Nous ne sommes pas des professionnels de la santé et nous vous conseillons vivement de parler à un médecin ou à un service d'aide si vous traversez une période difficile.",
       "footer.more": "Nous sommes des étudiants. CalmCampus ne pose pas de diagnostic et ne soigne pas. En cas de crise, appelez le 112.",
-      "footer.made": "CalmCampus est un prototype étudiant de Florian Braùn et Hélène David, Louvain (Leuven)."
+      "footer.made": "CalmCampus est un prototype étudiant de Florian Braùn et Hélène David, Louvain (Leuven).",
+      "about.h": "Qui nous sommes",
+      "about.p": "CalmCampus est développé par deux étudiants fondateurs, Florian Braùn (Informatique appliquée, AI & Data Engineering, UCLL) et Hélène David. Finaliste du KICK Challenge 2026 (KU Leuven). C'est un prototype étudiant, sans clients ni résultats.",
     },
 
     en: {
@@ -245,7 +249,9 @@
       "delete.done": "Everything is deleted from this phone.",
       "footer.disclaimer": "We are not medical professionals and we strongly suggest speaking to a doctor or a support service if you are struggling.",
       "footer.more": "We are students. CalmCampus does not diagnose or treat. If you are in crisis, call 112.",
-      "footer.made": "CalmCampus is a student prototype by Florian Braùn and Hélène David, Leuven."
+      "footer.made": "CalmCampus is a student prototype by Florian Braùn and Hélène David, Leuven.",
+      "about.h": "Who we are",
+      "about.p": "CalmCampus is built by two student founders, Florian Braùn (Applied Computer Science, AI & Data Engineering, UCLL) and Hélène David. Finalist of the KICK Challenge 2026 (KU Leuven). It is a student prototype, with no customers or results.",
     }
   };
 

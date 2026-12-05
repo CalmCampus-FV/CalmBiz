@@ -97,6 +97,8 @@
       "cta.p": "We horen graag hoe een preventieadviseur of HR-team hiernaar kijkt. Stuur ons een mail en we plannen een gesprek van 20 minuten.",
       "cta.btn": "Mail Florian voor een gesprek",
       "footer.made": "CalmTeams by CalmCampus is een studentenprototype van Florian Braùn en Hélène David, Leuven.",
+      "about.h": "Wie we zijn",
+      "about.p": "CalmCampus is gebouwd door twee studenten-oprichters, Florian Braùn (Toegepaste Informatica, AI & Data Engineering, UCLL) en Hélène David. Finalist van de KICK Challenge 2026 (KU Leuven). Het is een studentenprototype, zonder klanten of resultaten.",
       "disclaimer": "We zijn geen medische professionals en we raden je sterk aan om met een arts, de arbeidsarts of een hulpdienst te praten als je het moeilijk hebt.",
       "disclaimer.more": "We zijn studenten. CalmCampus stelt geen diagnose en behandelt niet. In een noodgeval: bel 112."
     },
@@ -190,6 +192,8 @@
       "cta.p": "Nous aimerions savoir ce qu'un conseiller en prévention ou une équipe RH en pense. Écrivez-nous et nous planifions un appel de 20 minutes.",
       "cta.btn": "Écrire à Florian pour un appel",
       "footer.made": "CalmTeams by CalmCampus est un prototype étudiant de Florian Braùn et Hélène David, Louvain (Leuven).",
+      "about.h": "Qui nous sommes",
+      "about.p": "CalmCampus est développé par deux étudiants fondateurs, Florian Braùn (Informatique appliquée, AI & Data Engineering, UCLL) et Hélène David. Finaliste du KICK Challenge 2026 (KU Leuven). C'est un prototype étudiant, sans clients ni résultats.",
       "disclaimer": "Nous ne sommes pas des professionnels de la santé et nous vous conseillons vivement de parler à un médecin, au médecin du travail ou à un service d'aide si vous traversez une période difficile.",
       "disclaimer.more": "Nous sommes étudiants. CalmCampus ne pose pas de diagnostic et ne propose pas de traitement. En cas d'urgence, appelez le 112."
     },
@@ -283,6 +287,8 @@
       "cta.p": "We would like to hear how a prevention adviser or HR team sees this. Send us an email and we will set up a 20 minute call.",
       "cta.btn": "Email Florian for a call",
       "footer.made": "CalmTeams by CalmCampus is a student prototype by Florian Braùn and Hélène David, Leuven.",
+      "about.h": "Who we are",
+      "about.p": "CalmCampus is built by two student founders, Florian Braùn (Applied Computer Science, AI & Data Engineering, UCLL) and Hélène David. Finalist of the KICK Challenge 2026 (KU Leuven). It is a student prototype, with no customers or results.",
       "disclaimer": "We are not medical professionals and we strongly suggest speaking to a doctor, your occupational health service or a support service if you are struggling.",
       "disclaimer.more": "We are students. CalmCampus does not diagnose or treat. In an emergency, call 112."
     }
