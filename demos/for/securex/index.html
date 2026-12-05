@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<!-- Unlisted demo for Securex: not linked from anywhere, not in any sitemap. Dutch by default,
+     French and English via the NL/FR/EN toggle. Strings live in i18n.js; the Dutch text is also
+     written here, so the page reads fine before the script runs. Reuses the BubblyDoo check-in. -->
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>CalmTeams by CalmCampus, een demo voor Securex</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-i18n-title="title">
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <p class="eyebrow" data-i18n="header">CalmTeams by CalmCampus, een demo voor Securex</p>
+        <p class="prepared" data-i18n="prepared">Studentenprototype, geen product van Securex</p>
+      </div>
+      <div class="lang" role="group" aria-label="Taal" data-i18n-aria="lang.group">
+        <button type="button" data-lang="nl" aria-pressed="true" lang="nl">NL</button>
+        <button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="layout">
+        <section>
+          <h1 data-i18n="intro.h1">Een wekelijkse check-in die privé blijft, als extra welzijnsoptie voor medewerkers</h1>
+          <p class="note" data-i18n-html="intro.note"><strong>Dit is een demo.</strong> Het is geen product van Securex, en Securex gebruikt of biedt het niet aan. Het is een studentenprototype van Florian Braùn en Hélène David uit Leuven.</p>
+          <p class="lead" data-i18n="intro.lead">Een idee voor een preventieadviseur of een HR-team: een wekelijkse check-in die ze aan klantbedrijven kunnen aanbieden, als één extra welzijnsoptie voor hun medewerkers, naast wat er al is.</p>
+          <p data-i18n="intro.try">Probeer het uit in de telefoon. Vier ja/nee-vragen, die je allemaal kunt overslaan, en het duurt minder dan een minuut.</p>
+          <ol class="steps">
+            <li data-i18n="intro.s1">Start de check-in.</li>
+            <li data-i18n="intro.s2">Beantwoord vier vragen over de afgelopen week, of sla ze over.</li>
+            <li data-i18n="intro.s3">Bekijk een privéoverzicht met plekken waar je terechtkunt als je met iemand wilt praten.</li>
+            <li data-i18n="intro.s4">Bekijk het privacyscherm en je weken, en wis alles.</li>
+          </ol>
+          <p class="privacy-lead" data-i18n="intro.private">Antwoorden blijven op de telefoon. Niets over een individuele medewerker wordt gedeeld met de werkgever of met Securex.</p>
+          <p class="muted" data-i18n="intro.local">In deze demo worden je antwoorden bewaard in de lokale opslag van deze browser, op dit toestel. Er wordt niets verstuurd.</p>
+        </section>
+
+        <div class="phone-col">
+          <div class="phone" aria-label="Voorbeeld van de check-in op een telefoon" data-i18n-aria="phone.label">
+            <div class="screen">
+              <div class="notch" aria-hidden="true"></div>
+
+              <section class="view" id="v-welcome" aria-labelledby="h-welcome">
+                <p class="app-name">CalmTeams by CalmCampus</p>
+                <h2 id="h-welcome" data-i18n="welcome.h">Je wekelijkse check-in</h2>
+                <p data-i18n="welcome.p">Een wekelijkse check-in die minder dan een minuut duurt. Elk antwoord blijft op de telefoon.</p>
+                <div class="spacer"></div>
+                <button class="btn primary" type="button" data-go="start" data-i18n="welcome.start">Starten</button>
+                <div class="links">
+                  <button type="button" data-go="privacy" data-i18n="nav.privacy">Privacy</button>
+                  <button type="button" data-go="weeks" data-i18n="nav.weeks">Je weken</button>
+                </div>
+              </section>
+
+              <section class="view" id="v-question" aria-labelledby="h-question" hidden>
+                <p class="progress" id="q-progress">Vraag 1 van 4</p>
+                <div class="bar" aria-hidden="true"><span id="q-bar"></span></div>
+                <h2 id="h-question" data-i18n="q.h">De afgelopen week</h2>
+                <p class="question" id="q-text" aria-live="polite"></p>
+                <div class="spacer"></div>
+                <div class="row">
+                  <button class="btn primary" type="button" data-answer="yes" data-i18n="q.yes">Ja</button>
+                  <button class="btn primary" type="button" data-answer="no" data-i18n="q.no">Nee</button>
+                </div>
+                <button class="btn" type="button" data-answer="skip" data-i18n="q.skip">Deze vraag overslaan</button>
+                <button class="btn quiet" type="button" data-go="back" data-i18n="q.back">Terug</button>
+              </section>
+
+              <section class="view" id="v-nudge" aria-labelledby="h-nudge" hidden>
+                <p class="app-name" data-i18n="nudge.eyebrow">Deze week</p>
+                <h2 id="h-nudge" data-i18n="nudge.h">Bedankt</h2>
+                <div id="nudge-summary"></div>
+                <p data-i18n="nudge.talk">Wil je met iemand praten, dan kun je hier terecht. Dit is geen diagnose, en het hoeft niet.</p>
+                <ul class="support-list">
+                  <li data-i18n="support.trust">Iemand die je vertrouwt op het werk, zoals je leidinggevende of een collega</li>
+                  <li data-i18n="support.pa">De vertrouwenspersoon of de preventieadviseur psychosociale aspecten van je werkgever. Vraag aan je HR-team wie dat is.</li>
+                  <li data-i18n="support.gp">Je huisarts</li>
+                  <li data-i18n-html="support.tele"><a href="https://www.tele-onthaal.be">Tele-Onthaal</a>: bel <a href="tel:106">106</a>, anoniem, 24/7</li>
+                  <li class="emergency" data-i18n-html="support.112">In een noodgeval: bel <a href="tel:112">112</a></li>
+                </ul>
+                <p class="saved" data-i18n="nudge.saved">Alleen op deze telefoon bewaard.</p>
+                <button class="btn primary" type="button" data-go="welcome" data-i18n="nudge.done">Klaar</button>
+                <div class="links">
+                  <button type="button" data-go="privacy" data-i18n="nav.privacy">Privacy</button>
+                  <button type="button" data-go="weeks" data-i18n="nav.weeks">Je weken</button>
+                </div>
+              </section>
+
+              <section class="view" id="v-privacy" aria-labelledby="h-privacy" hidden>
+                <p class="app-name" data-i18n="privacy.eyebrow">Privacy</p>
+                <h2 id="h-privacy" data-i18n="privacy.h">Je antwoorden zijn van jou</h2>
+                <p><strong data-i18n="privacy.lead">Antwoorden blijven op de telefoon. Je werkgever en Securex krijgen er geen enkel te zien. Geen antwoorden, geen scores, geen gebruiksgegevens.</strong></p>
+                <ul>
+                  <li data-i18n="privacy.b1">Je antwoorden worden alleen op dit toestel bewaard en nooit naar je werkgever, naar Securex of naar ons gestuurd.</li>
+                  <li data-i18n="privacy.b2">Geen account, geen analytics, geen trackers.</li>
+                  <li data-i18n="privacy.b3">Je kunt op elk moment alles wissen.</li>
+                </ul>
+                <p class="muted" data-i18n="privacy.backup">Maak je een back-up van je iPhone, dan kan die back-up app-gegevens bevatten, zoals bij elke andere app. CalmCampus krijgt nooit een kopie.</p>
+                <div class="spacer"></div>
+                <button class="btn" type="button" data-go="weeks" data-i18n="privacy.weeks">Je weken en alles wissen</button>
+                <button class="btn quiet" type="button" data-go="welcome" data-i18n="back.start">Terug naar het begin</button>
+              </section>
+
+              <section class="view" id="v-weeks" aria-labelledby="h-weeks" hidden>
+                <p class="app-name" data-i18n="weeks.eyebrow">Optioneel</p>
+                <h2 id="h-weeks" data-i18n="weeks.h">Je weken</h2>
+                <p class="muted" data-i18n="weeks.p">Alleen op deze telefoon. Zodat je kunt terugkijken, als je dat wilt.</p>
+                <ul class="weeks" id="weeks-list"></ul>
+                <p id="weeks-empty" data-i18n="weeks.empty" hidden>Nog niets bewaard.</p>
+                <div class="spacer"></div>
+                <div id="delete-step1">
+                  <button class="btn danger" type="button" id="delete-ask" data-i18n="delete.ask">Alles wissen</button>
+                </div>
+                <div id="delete-step2" hidden>
+                  <p data-i18n-html="delete.confirm"><strong>Alle bewaarde weken van deze telefoon wissen?</strong> Dit kun je niet ongedaan maken.</p>
+                  <div class="row">
+                    <button class="btn danger primary" type="button" id="delete-yes" data-i18n="delete.yes">Wissen</button>
+                    <button class="btn" type="button" id="delete-no" data-i18n="delete.no">Annuleren</button>
+                  </div>
+                </div>
+                <p class="status" id="delete-status" role="status"></p>
+                <button class="btn quiet" type="button" data-go="welcome" data-i18n="back.start">Terug naar het begin</button>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="below" aria-labelledby="h-sides">
+        <h2 id="h-sides" data-i18n="sides.h">Wat het bedrijf wel en niet zou zien</h2>
+        <p class="narrow" data-i18n="sides.p">Zoals in de demo: de check-in is voor de medewerker. De werkgever, het HR-team en Securex staan erbuiten.</p>
+        <div class="cols">
+          <section class="panel">
+            <h3 data-i18n="get.h">Wat het bedrijf zou krijgen</h3>
+            <ul>
+              <li data-i18n="get1">Een check-in die medewerkers de weg wijst naar steun waar ze nu al terechtkunnen, op het werk en daarbuiten.</li>
+              <li data-i18n="get2">Zelf kiezen naar welke steun de check-in verwijst, bijvoorbeeld de vertrouwenspersoon of de preventieadviseur.</li>
+              <li data-i18n="get3">Inspraak in hoe de vragen verwoord worden.</li>
+            </ul>
+          </section>
+          <section class="panel">
+            <h3 data-i18n="not.h">Wat het bedrijf en Securex niet zouden krijgen</h3>
+            <ul>
+              <li data-i18n="not1">Antwoorden, scores of gebruiksgegevens over mensen of teams.</li>
+              <li data-i18n="not2">Een dashboard.</li>
+              <li data-i18n="not3">Een belofte over resultaten.</li>
+            </ul>
+          </section>
+        </div>
+
+        <h2 data-i18n="setup.h">Hoe de opstart zou verlopen</h2>
+        <ol class="steps narrow">
+          <li data-i18n="setup1">De preventieadviseur of het HR-team laat ons weten naar welke steun de check-in moet verwijzen.</li>
+          <li data-i18n="setup2">Medewerkers installeren de app op hun eigen telefoon, als ze dat willen.</li>
+          <li data-i18n="setup3">Niemand wordt gevraagd of ze dat gedaan hebben, of hoe het ging.</li>
+          <li data-i18n="setup4">We testen de verwoording eerst met een paar medewerkers.</li>
+        </ol>
+
+        <h2 data-i18n="who.h">Wie we zijn</h2>
+        <p class="narrow" data-i18n="who.p">Florian Braùn en Hélène David, twee studenten uit Leuven. CalmTeams by CalmCampus is een studentenprototype. Het is nog nergens in gebruik: er zijn geen klanten, geen resultaten en geen samenwerkingen. Vandaag is de app er alleen voor iPhone, en nog niet in de App Store.</p>
+
+        <div class="cta">
+          <h2 data-i18n="cta.h">Een gesprek van 20 minuten?</h2>
+          <p data-i18n="cta.p">We horen graag hoe een preventieadviseur of HR-team hiernaar kijkt. Stuur ons een mail en we plannen een gesprek van 20 minuten.</p>
+          <a class="btn primary" href="mailto:florian@calmcampus.app?subject=CalmTeams%20demo%20Securex" data-i18n="cta.btn">Mail Florian voor een gesprek</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p data-i18n="footer.made">CalmTeams by CalmCampus is een studentenprototype van Florian Braùn en Hélène David, Leuven.</p>
+      <p class="disclaimer" data-i18n="disclaimer.more">We zijn studenten. CalmCampus stelt geen diagnose en behandelt niet. In een noodgeval: bel 112.</p>
+    </footer>
+  </div>
+  <p class="disclaimer-bar" data-i18n="disclaimer">We zijn geen medische professionals en we raden je sterk aan om met een arts, de arbeidsarts of een hulpdienst te praten als je het moeilijk hebt.</p>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
