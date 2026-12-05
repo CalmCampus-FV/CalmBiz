@@ -174,3 +174,6 @@ body { padding-bottom: 6.5rem; }
   z-index: 10;
 }
 @media (max-width: 30rem) { body { padding-bottom: 10rem; } }
+
+/* Secondary link under the main mail button: plain text link. */
+.cta .cta-more { margin: .75rem 0 0; font-size: .95rem; }

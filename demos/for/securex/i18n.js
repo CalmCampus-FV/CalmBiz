@@ -96,6 +96,7 @@
       "cta.h": "Een gesprek van 20 minuten?",
       "cta.p": "We horen graag hoe een preventieadviseur of HR-team hiernaar kijkt. Stuur ons een mail en we plannen een gesprek van 20 minuten.",
       "cta.btn": "Mail Florian voor een gesprek",
+      "cta.more": "Meer uitleg over CalmTeams",
       "footer.made": "CalmTeams by CalmCampus is een studentenprototype van Florian Braùn en Hélène David, Leuven.",
       "disclaimer": "We zijn geen medische professionals en we raden je sterk aan om met een arts, de arbeidsarts of een hulpdienst te praten als je het moeilijk hebt.",
       "disclaimer.more": "We zijn studenten. CalmCampus stelt geen diagnose en behandelt niet. In een noodgeval: bel 112."
@@ -189,6 +190,7 @@
       "cta.h": "Un appel de 20 minutes ?",
       "cta.p": "Nous aimerions savoir ce qu'un conseiller en prévention ou une équipe RH en pense. Écrivez-nous et nous planifions un appel de 20 minutes.",
       "cta.btn": "Écrire à Florian pour un appel",
+      "cta.more": "En savoir plus sur CalmTeams",
       "footer.made": "CalmTeams by CalmCampus est un prototype étudiant de Florian Braùn et Hélène David, Louvain (Leuven).",
       "disclaimer": "Nous ne sommes pas des professionnels de la santé et nous vous conseillons vivement de parler à un médecin, au médecin du travail ou à un service d'aide si vous traversez une période difficile.",
       "disclaimer.more": "Nous sommes étudiants. CalmCampus ne pose pas de diagnostic et ne propose pas de traitement. En cas d'urgence, appelez le 112."
@@ -282,6 +284,7 @@
       "cta.h": "A 20 minute call?",
       "cta.p": "We would like to hear how a prevention adviser or HR team sees this. Send us an email and we will set up a 20 minute call.",
       "cta.btn": "Email Florian for a call",
+      "cta.more": "More about CalmTeams",
       "footer.made": "CalmTeams by CalmCampus is a student prototype by Florian Braùn and Hélène David, Leuven.",
       "disclaimer": "We are not medical professionals and we strongly suggest speaking to a doctor, your occupational health service or a support service if you are struggling.",
       "disclaimer.more": "We are students. CalmCampus does not diagnose or treat. In an emergency, call 112."
