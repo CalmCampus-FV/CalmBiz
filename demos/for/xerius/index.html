@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<!-- Unlisted demo for Xerius. Dutch by default, French and English via the toggle. Strings live in i18n.js.
+     Not linked from anywhere and not in any sitemap. -->
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>CalmCampus, een demo voor Xerius</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-i18n-title="title">
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <p class="eyebrow" data-i18n="header">CalmCampus, een demo voor Xerius</p>
+        <p class="prepared" data-i18n="prepared">Studentenprototype, geen product van Xerius</p>
+      </div>
+      <div class="lang" role="group" aria-label="Taal" data-i18n-aria="lang.group">
+        <button type="button" data-lang="nl" aria-pressed="true" lang="nl">NL</button>
+        <button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section>
+        <h1 data-i18n="intro.h1">Een korte wekelijkse check-in voor wie voor zichzelf werkt</h1>
+        <p class="note" data-i18n-html="intro.note"><strong>Dit is een demo.</strong> Het is geen app van Xerius en geen product dat Xerius aanbiedt. Het toont hoe de wekelijkse check-in van CalmCampus eruit kan zien voor zelfstandigen en freelancers.</p>
+        <p class="lead" data-i18n="intro.lead">Een zelfstandige heeft geen werkgever en geen HR-dienst. Deze check-in is daarom voor de persoon zelf: privé, één keer per week, en klaar in minder dan een minuut. Xerius zou hem aan zijn leden kunnen aanbieden als extra, bijvoorbeeld via de app of de nieuwsbrief voor leden.</p>
+
+        <h2 data-i18n="how.h">Probeer het in de telefoon</h2>
+        <ol class="steps">
+          <li data-i18n="intro.s1">Start de check-in.</li>
+          <li data-i18n="intro.s2">Beantwoord vier ja/nee-vragen over de afgelopen week, of sla ze over.</li>
+          <li data-i18n="intro.s3">Bekijk een privéoverzicht met plekken waar je terechtkunt als je met iemand wilt praten.</li>
+          <li data-i18n="intro.s4">Bekijk het privacyscherm en je weken, en wis alles.</li>
+        </ol>
+
+        <div class="panel privacy-panel">
+          <h2 data-i18n="priv.h">Wat er met de antwoorden gebeurt</h2>
+          <p class="privacy-lead" data-i18n="priv.lead">Antwoorden blijven op de telefoon. Niets over een individuele persoon wordt gedeeld met Xerius of met iemand anders.</p>
+          <ul>
+            <li data-i18n="priv.b1">Geen account, geen analytics, geen trackers.</li>
+            <li data-i18n="priv.b2">Er is geen dashboard: Xerius ziet geen antwoorden, geen scores en geen gebruiksgegevens.</li>
+            <li data-i18n="priv.b3">De gebruiker kan op elk moment alles wissen.</li>
+          </ul>
+          <p class="muted" data-i18n="intro.local">In deze demo worden je antwoorden bewaard in de lokale opslag van deze browser, op dit toestel. Er wordt niets verstuurd.</p>
+        </div>
+
+        <h2 data-i18n="who.h">Wie we zijn</h2>
+        <p class="narrow" data-i18n="who.p">CalmCampus is een studentenprototype van Florian Braùn en Hélène David uit Leuven. Het wordt nog nergens gebruikt, ook niet bij Xerius.</p>
+
+        <div class="cta">
+          <p class="narrow" data-i18n="cta.p">Lijkt dit iets voor de leden van Xerius? We laten het graag zien in een gesprek van 20 minuten.</p>
+          <a class="btn primary cta-btn" id="cta" href="mailto:florian@calmcampus.app?subject=CalmCampus%20demo%20Xerius" data-i18n="cta.btn">Plan een gesprek van 20 minuten</a>
+        </div>
+      </section>
+
+      <div class="phone-col">
+        <div class="phone" aria-label="Voorbeeld van de check-in op een telefoon" data-i18n-aria="phone.label">
+          <div class="screen">
+            <div class="notch" aria-hidden="true"></div>
+
+            <section class="view" id="v-welcome" aria-labelledby="h-welcome">
+              <p class="app-name">CalmCampus</p>
+              <h2 id="h-welcome" data-i18n="welcome.h">Je wekelijkse check-in</h2>
+              <p data-i18n="welcome.p">Een wekelijkse check-in die minder dan een minuut duurt. Elk antwoord blijft op de telefoon.</p>
+              <div class="spacer"></div>
+              <button class="btn primary" type="button" data-go="start" data-i18n="welcome.start">Starten</button>
+              <div class="links">
+                <button type="button" data-go="privacy" data-i18n="nav.privacy">Privacy</button>
+                <button type="button" data-go="weeks" data-i18n="nav.weeks">Je weken</button>
+              </div>
+            </section>
+
+            <section class="view" id="v-question" aria-labelledby="h-question" hidden>
+              <p class="progress" id="q-progress">Vraag 1 van 4</p>
+              <div class="bar" aria-hidden="true"><span id="q-bar"></span></div>
+              <h2 id="h-question" data-i18n="q.h">De afgelopen week</h2>
+              <p class="question" id="q-text" aria-live="polite"></p>
+              <div class="spacer"></div>
+              <div class="row">
+                <button class="btn primary" type="button" data-answer="yes" data-i18n="q.yes">Ja</button>
+                <button class="btn primary" type="button" data-answer="no" data-i18n="q.no">Nee</button>
+              </div>
+              <button class="btn" type="button" data-answer="skip" data-i18n="q.skip">Deze vraag overslaan</button>
+              <button class="btn quiet" type="button" data-go="back" data-i18n="q.back">Terug</button>
+            </section>
+
+            <section class="view" id="v-nudge" aria-labelledby="h-nudge" hidden>
+              <p class="app-name" data-i18n="nudge.eyebrow">Deze week</p>
+              <h2 id="h-nudge" data-i18n="nudge.h">Bedankt</h2>
+              <div id="nudge-summary"></div>
+              <p data-i18n="nudge.talk">Wil je met iemand praten, dan kun je hier terecht. Dit is geen diagnose, en het hoeft niet.</p>
+              <ul class="support-list">
+                <li data-i18n="support.trust">Iemand die je vertrouwt, zoals een vriend, een familielid of een collega-zelfstandige</li>
+                <li data-i18n="support.gp">Je huisarts</li>
+                <li data-i18n-html="support.tele"><a href="https://www.tele-onthaal.be">Tele-Onthaal</a>: bel <a href="tel:106">106</a>, anoniem, 24/7</li>
+                <li class="emergency" data-i18n-html="support.112">In een noodgeval: bel <a href="tel:112">112</a></li>
+              </ul>
+              <p class="saved" data-i18n="nudge.saved">Alleen op deze telefoon bewaard.</p>
+              <button class="btn primary" type="button" data-go="welcome" data-i18n="nudge.done">Klaar</button>
+              <div class="links">
+                <button type="button" data-go="privacy" data-i18n="nav.privacy">Privacy</button>
+                <button type="button" data-go="weeks" data-i18n="nav.weeks">Je weken</button>
+              </div>
+            </section>
+
+            <section class="view" id="v-privacy" aria-labelledby="h-privacy" hidden>
+              <p class="app-name" data-i18n="privacy.eyebrow">Privacy</p>
+              <h2 id="h-privacy" data-i18n="privacy.h">Je antwoorden zijn van jou</h2>
+              <p><strong data-i18n="privacy.lead">Antwoorden blijven op de telefoon. Niets over jou wordt gedeeld met Xerius of met iemand anders.</strong></p>
+              <ul>
+                <li data-i18n="privacy.b1">Je antwoorden worden alleen op dit toestel bewaard en nooit naar Xerius of naar ons gestuurd.</li>
+                <li data-i18n="privacy.b2">Geen account, geen analytics, geen trackers.</li>
+                <li data-i18n="privacy.b3">Je kunt op elk moment alles wissen.</li>
+              </ul>
+              <p class="muted" data-i18n="privacy.backup">Maak je een back-up van je iPhone, dan kan die back-up app-gegevens bevatten, zoals bij elke andere app. CalmCampus krijgt nooit een kopie.</p>
+              <div class="spacer"></div>
+              <button class="btn" type="button" data-go="weeks" data-i18n="privacy.weeks">Je weken en alles wissen</button>
+              <button class="btn quiet" type="button" data-go="welcome" data-i18n="back.start">Terug naar het begin</button>
+            </section>
+
+            <section class="view" id="v-weeks" aria-labelledby="h-weeks" hidden>
+              <p class="app-name" data-i18n="weeks.eyebrow">Optioneel</p>
+              <h2 id="h-weeks" data-i18n="weeks.h">Je weken</h2>
+              <p class="muted" data-i18n="weeks.p">Alleen op deze telefoon. Zodat je kunt terugkijken, als je dat wilt.</p>
+              <ul class="weeks" id="weeks-list"></ul>
+              <p id="weeks-empty" data-i18n="weeks.empty" hidden>Nog niets bewaard.</p>
+              <div class="spacer"></div>
+              <div id="delete-step1">
+                <button class="btn danger" type="button" id="delete-ask" data-i18n="delete.ask">Alles wissen</button>
+              </div>
+              <div id="delete-step2" hidden>
+                <p data-i18n-html="delete.confirm"><strong>Alle bewaarde weken van deze telefoon wissen?</strong> Dit kun je niet ongedaan maken.</p>
+                <div class="row">
+                  <button class="btn danger primary" type="button" id="delete-yes" data-i18n="delete.yes">Wissen</button>
+                  <button class="btn" type="button" id="delete-no" data-i18n="delete.no">Annuleren</button>
+                </div>
+              </div>
+              <p class="status" id="delete-status" role="status"></p>
+              <button class="btn quiet" type="button" data-go="welcome" data-i18n="back.start">Terug naar het begin</button>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p class="disclaimer" data-i18n="footer.more">We zijn studenten. CalmCampus stelt geen diagnose en behandelt niet. Ben je in crisis, bel dan 112.</p>
+      <p class="disclaimer" data-i18n="footer.made">CalmCampus is een studentenprototype van Florian Braùn en Hélène David, Leuven.</p>
+    </footer>
+  </div>
+  <p class="disclaimer-bar" data-i18n="footer.disclaimer">We zijn geen medische professionals en we raden je sterk aan om met een arts of een hulpdienst te praten als je het moeilijk hebt.</p>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
