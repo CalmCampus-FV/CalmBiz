@@ -13,7 +13,7 @@
       "title": "CalmTeams by CalmCampus, een demo voor Securex",
       "header": "CalmTeams by CalmCampus, een demo voor Securex",
       "prepared": "Studentenprototype, geen product van Securex",
-      "intro.h1": "Een privé wekelijkse check-in, als extra welzijnsoptie voor medewerkers",
+      "intro.h1": "Een wekelijkse check-in die privé blijft, als extra welzijnsoptie voor medewerkers",
       "intro.note": "<strong>Dit is een demo.</strong> Het is geen product van Securex, en Securex gebruikt of biedt het niet aan. Het is een studentenprototype van Florian Braùn en Hélène David uit Leuven.",
       "intro.lead": "Een idee voor een preventieadviseur of een HR-team: een wekelijkse check-in die ze aan klantbedrijven kunnen aanbieden, als één extra welzijnsoptie voor hun medewerkers, naast wat er al is.",
       "intro.try": "Probeer het uit in de telefoon. Vier ja/nee-vragen, die je allemaal kunt overslaan, en het duurt minder dan een minuut.",
@@ -97,7 +97,8 @@
       "cta.p": "We horen graag hoe een preventieadviseur of HR-team hiernaar kijkt. Stuur ons een mail en we plannen een gesprek van 20 minuten.",
       "cta.btn": "Mail Florian voor een gesprek",
       "footer.made": "CalmTeams by CalmCampus is een studentenprototype van Florian Braùn en Hélène David, Leuven.",
-      "disclaimer": "We zijn studenten. We zijn geen medische professionals en we raden je sterk aan om met een arts, de arbeidsarts of een hulpdienst te praten als je het moeilijk hebt. CalmCampus stelt geen diagnose en behandelt niet."
+      "disclaimer": "We zijn geen medische professionals en we raden je sterk aan om met een arts, de arbeidsarts of een hulpdienst te praten als je het moeilijk hebt.",
+      "disclaimer.more": "We zijn studenten. CalmCampus stelt geen diagnose en behandelt niet. In een noodgeval: bel 112."
     },
 
     fr: {
@@ -105,9 +106,9 @@
       "title": "CalmTeams by CalmCampus, une démo pour Securex",
       "header": "CalmTeams by CalmCampus, une démo pour Securex",
       "prepared": "Prototype étudiant, pas un produit de Securex",
-      "intro.h1": "Un check-in hebdomadaire privé, comme option de bien-être en plus pour le personnel",
-      "intro.note": "<strong>Ceci est une démo.</strong> Ce n'est pas un produit de Securex, et Securex ne l'utilise pas et ne le propose pas. C'est un prototype étudiant de Florian Braùn et Hélène David, à Louvain.",
-      "intro.lead": "Une idée pour un conseiller en prévention ou une équipe RH : un check-in hebdomadaire qu'ils pourraient proposer à leurs entreprises clientes, comme une option de bien-être en plus pour leur personnel, à côté de ce qui existe déjà.",
+      "intro.h1": "Un check-in hebdomadaire privé, comme option de bien-être supplémentaire pour le personnel",
+      "intro.note": "<strong>Ceci est une démo.</strong> Ce n'est pas un produit de Securex, et Securex ne l'utilise pas et ne le propose pas. C'est un prototype étudiant de Florian Braùn et Hélène David, à Louvain (Leuven).",
+      "intro.lead": "Une idée pour un conseiller en prévention ou une équipe RH : un check-in hebdomadaire qu'ils pourraient proposer à leurs entreprises clientes, comme une option de bien-être supplémentaire pour leur personnel, à côté de ce qui existe déjà.",
       "intro.try": "Essayez-le dans le téléphone. Quatre questions oui/non, que vous pouvez toutes passer, et cela prend moins d'une minute.",
       "intro.s1": "Commencez le check-in.",
       "intro.s2": "Répondez à quatre questions sur la semaine écoulée, ou passez-les.",
@@ -130,11 +131,11 @@
       "q1": "Cette semaine, avez-vous moins bien dormi que d'habitude ?",
       "q2": "Avez-vous eu du mal à planifier ou à organiser votre travail ?",
       "q3": "Avez-vous eu du mal à commencer un travail que vous gérez d'habitude ?",
-      "q4": "Avez-vous évité vos collègues, des réunions ou des projets plus que d'habitude ?",
+      "q4": "Avez-vous évité vos collègues, des réunions ou des rendez-vous plus que d'habitude ?",
       "q1.short": "Vous avez moins bien dormi que d'habitude",
       "q2.short": "Vous avez eu du mal à planifier ou à organiser votre travail",
       "q3.short": "Vous avez eu du mal à commencer un travail que vous gérez d'habitude",
-      "q4.short": "Vous avez évité vos collègues, des réunions ou des projets plus que d'habitude",
+      "q4.short": "Vous avez évité vos collègues, des réunions ou des rendez-vous plus que d'habitude",
       "nudge.eyebrow": "Cette semaine",
       "nudge.h": "Merci",
       "nudge.yes": "Voici ce à quoi vous avez répondu oui cette semaine.",
@@ -181,15 +182,16 @@
       "setup.h": "Comment la mise en place se passerait",
       "setup1": "Le conseiller en prévention ou l'équipe RH nous indique vers quel soutien le check-in doit orienter.",
       "setup2": "Le personnel installe l'app sur son propre téléphone, s'il le souhaite.",
-      "setup3": "Personne ne se voit demander s'il l'a fait, ni comment cela s'est passé.",
+      "setup3": "On ne demande à personne s'il l'a fait, ni comment cela s'est passé.",
       "setup4": "Nous testons d'abord la formulation avec quelques membres du personnel.",
       "who.h": "Qui nous sommes",
-      "who.p": "Florian Braùn et Hélène David, deux étudiants à Louvain. CalmTeams by CalmCampus est un prototype étudiant. Il n'est utilisé nulle part : pas de clients, pas de résultats, pas de partenariats. Aujourd'hui, l'app existe uniquement sur iPhone, et pas encore sur l'App Store.",
+      "who.p": "Florian Braùn et Hélène David, deux étudiants à Louvain (Leuven). CalmTeams by CalmCampus est un prototype étudiant. Il n'est utilisé nulle part : pas de clients, pas de résultats, pas de partenariats. Aujourd'hui, l'app existe uniquement sur iPhone, et pas encore sur l'App Store.",
       "cta.h": "Un appel de 20 minutes ?",
       "cta.p": "Nous aimerions savoir ce qu'un conseiller en prévention ou une équipe RH en pense. Écrivez-nous et nous planifions un appel de 20 minutes.",
       "cta.btn": "Écrire à Florian pour un appel",
-      "footer.made": "CalmTeams by CalmCampus est un prototype étudiant de Florian Braùn et Hélène David, Louvain.",
-      "disclaimer": "Nous sommes étudiants. Nous ne sommes pas des professionnels de la santé et nous vous conseillons vivement de parler à un médecin, au médecin du travail ou à un service d'aide si vous traversez une période difficile. CalmCampus ne pose pas de diagnostic et ne propose pas de traitement."
+      "footer.made": "CalmTeams by CalmCampus est un prototype étudiant de Florian Braùn et Hélène David, Louvain (Leuven).",
+      "disclaimer": "Nous ne sommes pas des professionnels de la santé et nous vous conseillons vivement de parler à un médecin, au médecin du travail ou à un service d'aide si vous traversez une période difficile.",
+      "disclaimer.more": "Nous sommes étudiants. CalmCampus ne pose pas de diagnostic et ne propose pas de traitement. En cas d'urgence, appelez le 112."
     },
 
     en: {
@@ -281,7 +283,8 @@
       "cta.p": "We would like to hear how a prevention adviser or HR team sees this. Send us an email and we will set up a 20 minute call.",
       "cta.btn": "Email Florian for a call",
       "footer.made": "CalmTeams by CalmCampus is a student prototype by Florian Braùn and Hélène David, Leuven.",
-      "disclaimer": "We are students. We are not medical professionals and we strongly suggest speaking to a doctor, your occupational health service or a support service if you are struggling. CalmCampus does not diagnose or treat."
+      "disclaimer": "We are not medical professionals and we strongly suggest speaking to a doctor, your occupational health service or a support service if you are struggling.",
+      "disclaimer.more": "We are students. CalmCampus does not diagnose or treat. In an emergency, call 112."
     }
   };
 

@@ -157,3 +157,20 @@ footer p { margin: .4rem 0; max-width: 44rem; }
 .cta .btn { display: inline-block; width: auto; text-decoration: none; padding: .8rem 1.4rem; }
 .lang button[lang] { min-width: 2.6rem; }
 .panel h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
+
+/* Disclaimer: always visible, fixed to the bottom of the screen (as in the Liantis and Xerius demos) */
+body { padding-bottom: 6.5rem; }
+.disclaimer-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  margin: 0;
+  padding: .6rem 1.25rem calc(.6rem + env(safe-area-inset-bottom));
+  font-size: .85rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--text);
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  z-index: 10;
+}
+@media (max-width: 30rem) { body { padding-bottom: 10rem; } }
