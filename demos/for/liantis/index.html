@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<!-- CalmTeams by CalmCampus: unlisted demo for Liantis (Dutch). Not linked from anywhere, not in any sitemap.
+     The check-in reuses the BubblyDoo demo (app.js); its dynamic strings live in strings.js. -->
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>CalmTeams by CalmCampus, een demo voor Liantis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <p class="byline">CalmTeams by CalmCampus, een demo voor Liantis</p>
+      </div>
+    </header>
+
+    <main>
+      <div class="layout">
+        <section>
+          <h1>Een wekelijkse check-in voor kleine teams</h1>
+          <p class="note"><strong>Dit is een demo.</strong> Het is geen product van Liantis en het is nergens in gebruik. Het is een studentenprototype van Florian Braùn en Hélène David uit Leuven. Het toont hoe een wekelijkse check-in voor medewerkers van CalmTeams by CalmCampus eruit kan zien.</p>
+          <p class="lead">Probeer het uit in de telefoon. Vier ja/nee-vragen over de afgelopen week, die je allemaal kunt overslaan. Het duurt minder dan een minuut.</p>
+          <ol class="steps">
+            <li>Start de check-in.</li>
+            <li>Beantwoord vier vragen over de afgelopen week, of sla ze over.</li>
+            <li>Bekijk een privéoverzicht met plekken waar je terechtkunt als je met iemand wilt praten.</li>
+            <li>Bekijk het privacyscherm en je weken, en wis alles.</li>
+          </ol>
+          <p class="muted">In deze demo worden je antwoorden bewaard in de lokale opslag van deze browser, op dit toestel. Er wordt niets verstuurd.</p>
+        </section>
+
+        <div class="phone-col">
+          <div class="phone" aria-label="Voorbeeld van de check-in op een telefoon">
+            <div class="screen">
+              <div class="notch" aria-hidden="true"></div>
+
+              <section class="view" id="v-welcome" aria-labelledby="h-welcome">
+                <p class="app-name">CalmTeams by CalmCampus</p>
+                <h2 id="h-welcome">Je wekelijkse check-in</h2>
+                <p>Een wekelijkse check-in die minder dan een minuut duurt. Elk antwoord blijft op de telefoon.</p>
+                <div class="spacer"></div>
+                <button class="btn primary" type="button" data-go="start">Starten</button>
+                <div class="links">
+                  <button type="button" data-go="privacy">Privacy</button>
+                  <button type="button" data-go="weeks">Je weken</button>
+                </div>
+              </section>
+
+              <section class="view" id="v-question" aria-labelledby="h-question" hidden>
+                <p class="progress" id="q-progress">Vraag 1 van 4</p>
+                <div class="bar" aria-hidden="true"><span id="q-bar"></span></div>
+                <h2 id="h-question">De afgelopen week</h2>
+                <p class="question" id="q-text" aria-live="polite"></p>
+                <div class="spacer"></div>
+                <div class="row">
+                  <button class="btn primary" type="button" data-answer="yes">Ja</button>
+                  <button class="btn primary" type="button" data-answer="no">Nee</button>
+                </div>
+                <button class="btn" type="button" data-answer="skip">Deze vraag overslaan</button>
+                <button class="btn quiet" type="button" data-go="back">Terug</button>
+              </section>
+
+              <section class="view" id="v-nudge" aria-labelledby="h-nudge" hidden>
+                <p class="app-name">Deze week</p>
+                <h2 id="h-nudge">Bedankt</h2>
+                <div id="nudge-summary"></div>
+                <p>Wil je met iemand praten, dan kun je hier terecht. Dit is geen diagnose, en het hoeft niet.</p>
+                <ul class="support-list">
+                  <li>Iemand die je vertrouwt op het werk, zoals de zaakvoerder of een collega</li>
+                  <li>Je huisarts</li>
+                  <li>De preventieadviseur of arbeidsarts van de externe dienst voor preventie en bescherming op het werk. Elke Belgische werkgever heeft er een; vraag aan de zaakvoerder welke.</li>
+                  <li><a href="https://www.tele-onthaal.be">Tele-Onthaal</a>: bel <a href="tel:106">106</a>, anoniem, 24/7</li>
+                  <li class="emergency">In een noodgeval: bel <a href="tel:112">112</a></li>
+                </ul>
+                <p class="saved">Alleen op deze telefoon bewaard.</p>
+                <button class="btn primary" type="button" data-go="welcome">Klaar</button>
+                <div class="links">
+                  <button type="button" data-go="privacy">Privacy</button>
+                  <button type="button" data-go="weeks">Je weken</button>
+                </div>
+              </section>
+
+              <section class="view" id="v-privacy" aria-labelledby="h-privacy" hidden>
+                <p class="app-name">Privacy</p>
+                <h2 id="h-privacy">Je antwoorden zijn van jou</h2>
+                <p><strong>Antwoorden blijven op de telefoon. Je werkgever en Liantis krijgen er geen enkel te zien. Geen antwoorden, geen scores, geen gebruiksgegevens.</strong></p>
+                <ul>
+                  <li>Je antwoorden worden alleen op dit toestel bewaard en nooit naar je werkgever, naar Liantis of naar ons gestuurd.</li>
+                  <li>Geen account, geen analytics, geen trackers.</li>
+                  <li>Je kunt op elk moment alles wissen.</li>
+                </ul>
+                <p class="muted">Maak je een back-up van je iPhone, dan kan die back-up app-gegevens bevatten, zoals bij elke andere app. CalmCampus krijgt nooit een kopie.</p>
+                <div class="spacer"></div>
+                <button class="btn" type="button" data-go="weeks">Je weken en alles wissen</button>
+                <button class="btn quiet" type="button" data-go="welcome">Terug naar het begin</button>
+              </section>
+
+              <section class="view" id="v-weeks" aria-labelledby="h-weeks" hidden>
+                <p class="app-name">Optioneel</p>
+                <h2 id="h-weeks">Je weken</h2>
+                <p class="muted">Alleen op deze telefoon. Zodat je kunt terugkijken, als je dat wilt.</p>
+                <ul class="weeks" id="weeks-list"></ul>
+                <p id="weeks-empty" hidden>Nog niets bewaard.</p>
+                <div class="spacer"></div>
+                <div id="delete-step1">
+                  <button class="btn danger" type="button" id="delete-ask">Alles wissen</button>
+                </div>
+                <div id="delete-step2" hidden>
+                  <p><strong>Alle bewaarde weken van deze telefoon wissen?</strong> Dit kun je niet ongedaan maken.</p>
+                  <div class="row">
+                    <button class="btn danger primary" type="button" id="delete-yes">Wissen</button>
+                    <button class="btn" type="button" id="delete-no">Annuleren</button>
+                  </div>
+                </div>
+                <p class="status" id="delete-status" role="status"></p>
+                <button class="btn quiet" type="button" data-go="welcome">Terug naar het begin</button>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="section">
+        <h2>Voor een kmo van 5 tot 50 mensen</h2>
+        <p class="lead narrow">In een klein team is er vaak geen HR-afdeling. De zaakvoerder doet het personeelswerk er zelf bij. Zo zou het kunnen werken: de zaakvoerder biedt de check-in aan via de preventieadviseur, en medewerkers kiezen zelf of ze hem gebruiken.</p>
+
+        <h2>Privacy</h2>
+        <p class="privacy-lead">Antwoorden blijven op de telefoon. Niets over een individuele medewerker wordt gedeeld met de werkgever of met Liantis.</p>
+        <p class="muted narrow">Geen antwoorden, geen scores, geen gebruiksgegevens. De check-in duurt minder dan een minuut: vier ja/nee-vragen over de afgelopen week, die je allemaal kunt overslaan. Het is geen score en geen diagnose.</p>
+
+        <div class="cols">
+          <section class="panel">
+            <h2>Wat het bedrijf zou krijgen</h2>
+            <ul>
+              <li>Een check-in die medewerkers de weg wijst naar steun waar ze nu al terechtkunnen, op het werk en daarbuiten.</li>
+              <li>Inspraak in of er een versie voor medewerkers komt, en in hoe die verwoord wordt.</li>
+              <li>In een gratis test: optionele feedback via een vragenlijst, van medewerkers die zelf kiezen om te antwoorden, apart van de app verzameld.</li>
+            </ul>
+          </section>
+          <section class="panel">
+            <h2>Wat het bedrijf niet zou krijgen</h2>
+            <ul>
+              <li>Antwoorden, scores of gebruiksgegevens over mensen of teams.</li>
+              <li>Een dashboard.</li>
+              <li>Een belofte van minder afwezigheid, minder stress of betere resultaten.</li>
+            </ul>
+          </section>
+        </div>
+
+        <h2>Hoe de opstart zou verlopen</h2>
+        <ol class="steps narrow">
+          <li>De zaakvoerder laat ons weten naar welke steun de check-in moet verwijzen, bijvoorbeeld de preventieadviseur.</li>
+          <li>Medewerkers installeren de app op hun eigen telefoon, als ze dat willen.</li>
+          <li>Niemand wordt gevraagd of ze dat gedaan hebben, of hoe het ging.</li>
+          <li>We testen de verwoording eerst met een paar medewerkers.</li>
+        </ol>
+
+        <h2>Een gratis test</h2>
+        <p class="narrow">Vrijwillig, onbetaald en kleinschalig. Vandaag is de app er alleen voor iPhone, en nog niet in de App Store.</p>
+
+        <h2>Wie we zijn</h2>
+        <p class="narrow">Florian Braùn en Hélène David, twee studenten uit Leuven. CalmTeams by CalmCampus is een studentenprototype. Er lopen geen tests bij bedrijven, en we werken niet samen met Liantis.</p>
+
+        <div class="cta">
+          <h2>Twintig minuten praten?</h2>
+          <p>We horen graag hoe dit voor kleine teams zou passen, of net niet.</p>
+          <a class="btn primary" href="mailto:florian@calmcampus.app?subject=CalmTeams%20demo%20Liantis&amp;body=Dag%20Florian%2C%0A%0AGraag%20plannen%20we%20een%20gesprek%20van%2020%20minuten%20over%20de%20CalmTeams%20demo.%0A">Plan een gesprek van 20 minuten</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p class="disclaimer">We zijn studenten. CalmCampus stelt geen diagnose en behandelt niet. In een noodgeval: bel 112.</p>
+    </footer>
+  </div>
+  <p class="sticky-disclaimer">We zijn geen medische professionals en raden sterk aan om met een arts of een hulpdienst te praten als het niet goed gaat.</p>
+  <script src="strings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
