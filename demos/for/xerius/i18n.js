@@ -28,7 +28,7 @@
       "priv.b3": "De gebruiker kan op elk moment alles wissen.",
       "intro.local": "In deze demo worden je antwoorden bewaard in de lokale opslag van deze browser, op dit toestel. Er wordt niets verstuurd.",
       "who.h": "Wie we zijn",
-      "who.p": "CalmCampus is een studentenprototype van Florian Braùn en Hélène David uit Leuven. Het wordt nog nergens gebruikt, ook niet bij Xerius.",
+      "who.p": "CalmCampus is gebouwd door twee studenten-oprichters: Florian Braùn (Toegepaste Informatica, AI & Data Engineering) en Hélène David (International Business Management, Marketing). Finalist van de KICK Challenge 2026 (KU Leuven). Het is een studentenprototype, zonder klanten of resultaten. Het wordt nog nergens gebruikt, ook niet bij Xerius.",
       "cta.p": "Lijkt dit iets voor de leden van Xerius? We laten het graag zien in een gesprek van 20 minuten.",
       "cta.btn": "Plan een gesprek van 20 minuten",
       "phone.label": "Voorbeeld van de check-in op een telefoon",
@@ -86,8 +86,6 @@
       "footer.disclaimer": "We zijn geen medische professionals en we raden je sterk aan om met een arts of een hulpdienst te praten als je het moeilijk hebt.",
       "footer.more": "We zijn studenten. CalmCampus stelt geen diagnose en behandelt niet. Ben je in crisis, bel dan 112.",
       "footer.made": "CalmCampus is een studentenprototype van Florian Braùn en Hélène David, Leuven.",
-      "about.h": "Wie we zijn",
-      "about.p": "CalmCampus is gebouwd door twee studenten-oprichters, Florian Braùn (Toegepaste Informatica, AI & Data Engineering, UCLL) en Hélène David. Finalist van de KICK Challenge 2026 (KU Leuven). Het is een studentenprototype, zonder klanten of resultaten.",
     },
 
     fr: {
@@ -110,7 +108,7 @@
       "priv.b3": "L'utilisateur peut tout effacer à tout moment.",
       "intro.local": "Dans cette démo, vos réponses sont conservées dans le stockage local de ce navigateur, sur cet appareil. Rien n'est envoyé.",
       "who.h": "Qui sommes-nous",
-      "who.p": "CalmCampus est un prototype étudiant de Florian Braùn et Hélène David, de Louvain (Leuven). Il n'est encore utilisé nulle part, ni chez Xerius ni ailleurs.",
+      "who.p": "CalmCampus est développé par deux étudiants fondateurs : Florian Braùn (Informatique appliquée, AI & Data Engineering) et Hélène David (International Business Management, Marketing). Finaliste du KICK Challenge 2026 (KU Leuven). C'est un prototype étudiant, sans clients ni résultats. Il n'est encore utilisé nulle part, ni chez Xerius ni ailleurs.",
       "cta.p": "Cela pourrait-il intéresser les membres de Xerius ? Nous vous le présentons volontiers lors d'un appel de 20 minutes.",
       "cta.btn": "Planifier un appel de 20 minutes",
       "phone.label": "Aperçu du check-in sur un téléphone",
@@ -168,8 +166,6 @@
       "footer.disclaimer": "Nous ne sommes pas des professionnels de la santé et nous vous conseillons vivement de parler à un médecin ou à un service d'aide si vous traversez une période difficile.",
       "footer.more": "Nous sommes des étudiants. CalmCampus ne pose pas de diagnostic et ne soigne pas. En cas de crise, appelez le 112.",
       "footer.made": "CalmCampus est un prototype étudiant de Florian Braùn et Hélène David, Louvain (Leuven).",
-      "about.h": "Qui nous sommes",
-      "about.p": "CalmCampus est développé par deux étudiants fondateurs, Florian Braùn (Informatique appliquée, AI & Data Engineering, UCLL) et Hélène David. Finaliste du KICK Challenge 2026 (KU Leuven). C'est un prototype étudiant, sans clients ni résultats.",
     },
 
     en: {
@@ -192,7 +188,7 @@
       "priv.b3": "The user can delete everything at any time.",
       "intro.local": "In this demo, your answers are kept in this browser's local storage on this device. Nothing is sent anywhere.",
       "who.h": "Who we are",
-      "who.p": "CalmCampus is a student prototype by Florian Braùn and Hélène David from Leuven. It is not in use anywhere yet, at Xerius or elsewhere.",
+      "who.p": "CalmCampus is built by two student founders: Florian Braùn (Applied Computer Science, AI & Data Engineering) and Hélène David (International Business Management, Marketing). Finalist of the KICK Challenge 2026 (KU Leuven). It is a student prototype, with no customers or results. It is not in use anywhere yet, at Xerius or elsewhere.",
       "cta.p": "Could this be of interest to Xerius members? We would be glad to show you in a 20 minute call.",
       "cta.btn": "Book a 20 minute call",
       "phone.label": "Phone preview of the check-in",
@@ -250,8 +246,6 @@
       "footer.disclaimer": "We are not medical professionals and we strongly suggest speaking to a doctor or a support service if you are struggling.",
       "footer.more": "We are students. CalmCampus does not diagnose or treat. If you are in crisis, call 112.",
       "footer.made": "CalmCampus is a student prototype by Florian Braùn and Hélène David, Leuven.",
-      "about.h": "Who we are",
-      "about.p": "CalmCampus is built by two student founders, Florian Braùn (Applied Computer Science, AI & Data Engineering, UCLL) and Hélène David. Finalist of the KICK Challenge 2026 (KU Leuven). It is a student prototype, with no customers or results.",
     }
   };
 
