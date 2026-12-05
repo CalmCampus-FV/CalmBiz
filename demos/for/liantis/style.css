@@ -168,3 +168,6 @@ footer p { margin: .4rem 0; max-width: 44rem; }
   background: var(--cream-deep);
   border-top: 1px solid var(--line);
 }
+
+/* Secondary link under the main mail button: plain text link. */
+.cta .cta-more { margin: .75rem 0 0; font-size: .95rem; }
