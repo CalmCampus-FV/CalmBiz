@@ -44,7 +44,7 @@ h2 { font-size: 1.25rem; margin: 2rem 0 .5rem; }
 }
 .screen {
   position: relative;
-  min-height: 36rem;
+  height: 36rem;
   border-radius: 2rem;
   background: var(--paper);
   overflow: hidden;
@@ -52,13 +52,18 @@ h2 { font-size: 1.25rem; margin: 2rem 0 .5rem; }
   flex-direction: column;
 }
 .notch { width: 6rem; height: 1.3rem; margin: .5rem auto 0; border-radius: 999px; background: var(--text); flex: none; }
-.view { flex: 1; display: flex; flex-direction: column; padding: 1.4rem 1.4rem 1.2rem; }
+.view { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 1.4rem 1.4rem 1.2rem; }
 .view[hidden] { display: none; }
 .view h2 { margin: .4rem 0 .6rem; font-size: 1.35rem; line-height: 1.25; }
 .view p, .view li { font-size: .97rem; }
 .view ul { padding-left: 1.1rem; margin: .4rem 0; }
 .view .app-name { margin: 0; font-size: .75rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--sage); }
-.view .spacer { flex: 1; }
+/* The text of a screen scrolls inside the phone (no visible scrollbar); its buttons stay at the bottom. */
+.scroll { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: none; }
+.scroll::-webkit-scrollbar { display: none; }
+/* Normal paragraph spacing on "Jouw week", so the first help card shows and it is clear there is more below. */
+#v-nudge .scroll { display: block; }
+.scroll:focus-visible { outline: 3px solid var(--sage); outline-offset: -3px; }
 .progress { font-size: .85rem; color: var(--muted); margin: 0; }
 .bar { height: .3rem; border-radius: 999px; background: var(--cream-deep); margin: .5rem 0 1.4rem; overflow: hidden; }
 .bar span { display: block; height: 100%; background: var(--sage); transition: width .25s ease; }
@@ -135,7 +140,7 @@ footer {
   .cta { margin-top: 2rem; text-align: center; }
 }
 
-/* Desktop: text left, phone right. The phone stays in view while the text scrolls. */
+/* Desktop: text left, phone right. In a low window the phone shrinks to fit above the disclaimer bar. */
 @media (min-width: 1024px) {
   .wrap {
     display: grid;
@@ -152,5 +157,6 @@ footer {
   .blocks p { margin: .25rem 0 0; }
   .cta p { margin: .75rem 0 0; }
   .cta p:first-child { margin-top: 1.25rem; }
-  .phone { grid-column: 2; grid-row: 1 / -1; align-self: start; position: sticky; top: 1.5rem; margin: 0; }
+  .phone { grid-column: 2; grid-row: 1 / -1; align-self: start; margin: 0; }
+  .screen { height: min(36rem, calc(100vh - 7.5rem)); }
 }

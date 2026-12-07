@@ -17,7 +17,7 @@
     <header>
       <p class="muted">Demo, geen product van Liantis.</p>
       <h1>Een wekelijkse check-in voor kleine teams</h1>
-      <p class="lead">Probeer het hieronder. Het duurt minder dan een minuut.</p>
+      <p class="lead">Probeer het zelf. Het duurt minder dan een minuut.</p>
     </header>
 
     <main>
@@ -26,14 +26,16 @@
           <div class="notch" aria-hidden="true"></div>
 
           <section class="view" id="v-welcome" aria-labelledby="h-welcome">
-            <p class="app-name">CalmTeams by CalmCampus</p>
-            <h2 id="h-welcome">Je wekelijkse check-in</h2>
-            <p>Vier vragen over je week, samen met wat je telefoon meeneemt. Alles blijft op je telefoon.</p>
-            <ol class="start-steps">
-              <li class="card">Vier vragen over je week</li>
-              <li class="card">Wat je telefoon meeneemt</li>
-              <li class="card">Jouw week</li>
-            </ol>
+            <div class="scroll">
+              <p class="app-name">CalmTeams by CalmCampus</p>
+              <h2 id="h-welcome">Je wekelijkse check-in</h2>
+              <p>Vier vragen over je week, samen met wat je telefoon meeneemt. Alles blijft op je telefoon.</p>
+              <ol class="start-steps">
+                <li class="card">Vier vragen over je week</li>
+                <li class="card">Wat je telefoon meeneemt</li>
+                <li class="card">Jouw week</li>
+              </ol>
+            </div>
             <button class="btn primary" type="button" data-go="start">Starten</button>
             <div class="links">
               <button type="button" data-go="privacy">Privacy</button>
@@ -42,11 +44,12 @@
           </section>
 
           <section class="view" id="v-question" aria-labelledby="h-question" hidden>
-            <p class="progress" id="q-progress">Vraag 1 van 4</p>
-            <div class="bar" aria-hidden="true"><span id="q-bar"></span></div>
-            <h2 id="h-question">De afgelopen week</h2>
-            <p class="question" id="q-text" aria-live="polite"></p>
-            <div class="spacer"></div>
+            <div class="scroll">
+              <p class="progress" id="q-progress">Vraag 1 van 4</p>
+              <div class="bar" aria-hidden="true"><span id="q-bar"></span></div>
+              <h2 id="h-question">De afgelopen week</h2>
+              <p class="question" id="q-text" aria-live="polite"></p>
+            </div>
             <div class="row">
               <button class="btn primary" type="button" data-answer="yes">Ja</button>
               <button class="btn primary" type="button" data-answer="no">Nee</button>
@@ -56,33 +59,36 @@
           </section>
 
           <section class="view" id="v-data" aria-labelledby="h-data" hidden>
-            <p class="example">Voorbeeldgegevens. In de app zou dit van je eigen telefoon komen en die nooit verlaten.</p>
-            <h2 id="h-data">Wat de telefoon meeneemt</h2>
-            <ul class="data-cards">
-              <li class="card"><strong>Slaap</strong> Gemiddeld 6u10, laat naar bed</li>
-              <li class="card"><strong>Stappen</strong> Gemiddeld 3.200 per dag</li>
-              <li class="card"><strong>Schermtijd</strong> 5u40 per dag, veel 's avonds</li>
-              <li class="card"><strong>Locatie</strong> Vooral thuis en werk, weinig andere plekken</li>
-            </ul>
-            <div class="spacer"></div>
+            <div class="scroll" tabindex="0" role="group" aria-labelledby="h-data">
+              <p class="example">Voorbeeldgegevens. In de app zou dit van je eigen telefoon komen en die nooit verlaten.</p>
+              <h2 id="h-data">Wat de telefoon meeneemt</h2>
+              <ul class="data-cards">
+                <li class="card"><strong>Slaap</strong> Gemiddeld 6u10, laat naar bed</li>
+                <li class="card"><strong>Stappen</strong> Gemiddeld 3.200 per dag</li>
+                <li class="card"><strong>Schermtijd</strong> 5u40 per dag, veel 's avonds</li>
+                <li class="card"><strong>Locatie</strong> Vooral thuis en werk, weinig andere plekken</li>
+              </ul>
+            </div>
             <button class="btn primary" type="button" data-go="result">Bekijk je week</button>
             <button class="btn quiet" type="button" data-go="back">Terug</button>
           </section>
 
           <section class="view" id="v-nudge" aria-labelledby="h-nudge" hidden>
-            <p class="app-name">Deze week</p>
-            <h2 id="h-nudge">Jouw week</h2>
-            <p id="week-summary"></p>
-            <p class="muted">Met voorbeeldgegevens.</p>
-            <p id="week-talk"></p>
-            <ul class="support-list">
-              <li>Iemand die je vertrouwt op het werk, zoals de zaakvoerder of een collega</li>
-              <li>Je huisarts</li>
-              <li>De preventieadviseur of arbeidsarts van de externe dienst voor preventie en bescherming op het werk. Elke Belgische werkgever heeft er een; vraag aan de zaakvoerder welke.</li>
-              <li><a href="https://www.tele-onthaal.be">Tele-Onthaal</a>: bel <a href="tel:106">106</a>, anoniem, 24/7</li>
-              <li class="emergency">In een noodgeval: bel <a href="tel:112">112</a></li>
-            </ul>
-            <p class="muted">Wij zijn geen medische professionals. CalmTeams stelt geen diagnose en behandelt niet. Bij zorgen raden we sterk aan om met een arts of je huisarts te praten.</p>
+            <div class="scroll" tabindex="0" role="group" aria-labelledby="h-nudge">
+              <p class="app-name">Deze week</p>
+              <h2 id="h-nudge">Jouw week</h2>
+              <p id="week-summary"></p>
+              <p class="muted">Met voorbeeldgegevens.</p>
+              <p id="week-talk"></p>
+              <ul class="support-list">
+                <li>Iemand die je vertrouwt op het werk, zoals de zaakvoerder of een collega</li>
+                <li>Je huisarts</li>
+                <li>De preventieadviseur of arbeidsarts van de externe dienst voor preventie en bescherming op het werk. Elke Belgische werkgever heeft er een; vraag aan de zaakvoerder welke.</li>
+                <li><a href="https://www.tele-onthaal.be">Tele-Onthaal</a>: bel <a href="tel:106">106</a>, anoniem, 24/7</li>
+                <li class="emergency">In een noodgeval: bel <a href="tel:112">112</a></li>
+              </ul>
+              <p class="muted">Wij zijn geen medische professionals. CalmTeams stelt geen diagnose en behandelt niet. Bij zorgen raden we sterk aan om met een arts of je huisarts te praten.</p>
+            </div>
             <button class="btn primary" type="button" data-go="welcome">Klaar</button>
             <div class="links">
               <button type="button" data-go="privacy">Privacy</button>
@@ -91,22 +97,24 @@
           </section>
 
           <section class="view" id="v-privacy" aria-labelledby="h-privacy" hidden>
-            <p class="app-name">Privacy</p>
-            <h2 id="h-privacy">Je antwoorden zijn van jou</h2>
-            <p>Je antwoorden en telefoongegevens blijven op deze telefoon. Je werkgever en Liantis zien niets.</p>
-            <p>Geen account, geen analytics. Je kunt alles wissen.</p>
-            <div class="spacer"></div>
+            <div class="scroll">
+              <p class="app-name">Privacy</p>
+              <h2 id="h-privacy">Je antwoorden zijn van jou</h2>
+              <p>Je antwoorden en telefoongegevens blijven op deze telefoon. Je werkgever en Liantis zien niets.</p>
+              <p>Geen account, geen analytics. Je kunt alles wissen.</p>
+            </div>
             <button class="btn" type="button" data-go="weeks">Je weken en alles wissen</button>
             <button class="btn quiet" type="button" data-go="welcome">Terug naar het begin</button>
           </section>
 
           <section class="view" id="v-weeks" aria-labelledby="h-weeks" hidden>
-            <p class="app-name">Optioneel</p>
-            <h2 id="h-weeks">Je weken</h2>
-            <p class="muted">Alleen op deze telefoon. Zodat je kunt terugkijken, als je dat wilt.</p>
-            <ul class="weeks" id="weeks-list"></ul>
-            <p id="weeks-empty" hidden>Nog niets bewaard.</p>
-            <div class="spacer"></div>
+            <div class="scroll" tabindex="0" role="group" aria-labelledby="h-weeks">
+              <p class="app-name">Optioneel</p>
+              <h2 id="h-weeks">Je weken</h2>
+              <p class="muted">Alleen op deze telefoon. Zodat je kunt terugkijken, als je dat wilt.</p>
+              <ul class="weeks" id="weeks-list"></ul>
+              <p id="weeks-empty" hidden>Nog niets bewaard.</p>
+            </div>
             <div id="delete-step1">
               <button class="btn danger" type="button" id="delete-ask">Alles wissen</button>
             </div>
