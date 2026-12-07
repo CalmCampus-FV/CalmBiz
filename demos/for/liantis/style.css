@@ -9,9 +9,12 @@
   --line: #d9c9ad;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: 6rem; }
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--cream);
@@ -20,7 +23,7 @@ body {
 a { color: var(--sage); text-underline-offset: 2px; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--sage); outline-offset: 2px; }
 
-.wrap { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 2rem; }
+.wrap { flex: 1 0 auto; width: 100%; max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 2rem; }
 header { text-align: center; }
 header p { margin: 0; }
 header .muted { font-size: .9rem; }
@@ -117,3 +120,37 @@ footer {
 .view .data-cards { list-style: none; padding: 0; }
 .data-cards strong { display: block; color: var(--sage); }
 #week-talk { font-weight: 600; margin-bottom: .2rem; }
+
+/* Welcome screen: three numbered steps between the text and the button */
+.start-steps { list-style: none; counter-reset: step; margin: auto 0; padding: 0; }
+.start-steps li { counter-increment: step; margin: .3rem 0; padding: .5rem .75rem; }
+.start-steps li::before { content: counter(step); margin-right: .75rem; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--sage); }
+
+/* Tablet: phone on top, the three blocks side by side (headings and texts line up), button centred */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .wrap { max-width: 60rem; padding: 2.5rem 2rem 3rem; }
+  .blocks { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; column-gap: 2rem; }
+  .blocks section { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+  .blocks h2, .blocks p { margin: 0 0 .5rem; }
+  .cta { margin-top: 2rem; text-align: center; }
+}
+
+/* Desktop: text left, phone right. The phone stays in view while the text scrolls. */
+@media (min-width: 1024px) {
+  .wrap {
+    display: grid;
+    grid-template-columns: 1fr 23rem;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 4rem;
+    max-width: 1100px;
+    padding: clamp(1.5rem, calc((100vh - 46rem) / 2), 11rem) 1.25rem 3rem;
+  }
+  main { display: contents; }
+  header { text-align: left; }
+  .blocks, .cta { grid-column: 1; }
+  .blocks h2 { margin: 1.25rem 0 0; }
+  .blocks p { margin: .25rem 0 0; }
+  .cta p { margin: .75rem 0 0; }
+  .cta p:first-child { margin-top: 1.25rem; }
+  .phone { grid-column: 2; grid-row: 1 / -1; align-self: start; position: sticky; top: 1.5rem; margin: 0; }
+}
