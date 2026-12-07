@@ -9,9 +9,12 @@
   --line: #d9c9ad;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: 6rem; }
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--cream);
@@ -20,7 +23,7 @@ body {
 a { color: var(--sage); text-underline-offset: 2px; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--sage); outline-offset: 2px; }
 
-.wrap { max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 2rem; }
+.wrap { flex: 1 0 auto; width: 100%; max-width: 42rem; margin: 0 auto; padding: 1.5rem 1.25rem 2rem; }
 header { text-align: center; }
 header p { margin: 0; }
 header .muted { font-size: .9rem; }
@@ -41,7 +44,7 @@ h2 { font-size: 1.25rem; margin: 2rem 0 .5rem; }
 }
 .screen {
   position: relative;
-  min-height: 36rem;
+  height: 36rem;
   border-radius: 2rem;
   background: var(--paper);
   overflow: hidden;
@@ -49,13 +52,18 @@ h2 { font-size: 1.25rem; margin: 2rem 0 .5rem; }
   flex-direction: column;
 }
 .notch { width: 6rem; height: 1.3rem; margin: .5rem auto 0; border-radius: 999px; background: var(--text); flex: none; }
-.view { flex: 1; display: flex; flex-direction: column; padding: 1.4rem 1.4rem 1.2rem; }
+.view { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 1.4rem 1.4rem 1.2rem; }
 .view[hidden] { display: none; }
 .view h2 { margin: .4rem 0 .6rem; font-size: 1.35rem; line-height: 1.25; }
 .view p, .view li { font-size: .97rem; }
 .view ul { padding-left: 1.1rem; margin: .4rem 0; }
 .view .app-name { margin: 0; font-size: .75rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--sage); }
-.view .spacer { flex: 1; }
+/* The text of a screen scrolls inside the phone (no visible scrollbar); its buttons stay at the bottom. */
+.scroll { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; scrollbar-width: none; }
+.scroll::-webkit-scrollbar { display: none; }
+/* Normal paragraph spacing on "Jouw week", so the first help card shows and it is clear there is more below. */
+#v-nudge .scroll { display: block; }
+.scroll:focus-visible { outline: 3px solid var(--sage); outline-offset: -3px; }
 .progress { font-size: .85rem; color: var(--muted); margin: 0; }
 .bar { height: .3rem; border-radius: 999px; background: var(--cream-deep); margin: .5rem 0 1.4rem; overflow: hidden; }
 .bar span { display: block; height: 100%; background: var(--sage); transition: width .25s ease; }
@@ -114,6 +122,42 @@ footer {
 
 /* Example phone data and "Jouw week" */
 .view .example { margin: 0; padding: .6rem .75rem; border: 1px dashed var(--sage); border-radius: .7rem; font-size: .9rem; font-weight: 600; }
-.view .data-cards { list-style: none; padding: 0; }
+.view .data-cards { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.view .data-cards li { margin: 0; padding: .6rem .7rem; font-size: .9rem; }
 .data-cards strong { display: block; color: var(--sage); }
 #week-talk { font-weight: 600; margin-bottom: .2rem; }
+
+/* Welcome screen: three numbered steps between the text and the button */
+.start-steps { list-style: none; counter-reset: step; margin: auto 0; padding: 0; }
+.start-steps li { counter-increment: step; margin: .3rem 0; padding: .5rem .75rem; }
+.start-steps li::before { content: counter(step); margin-right: .75rem; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--sage); }
+
+/* Tablet: phone on top, the three blocks side by side (headings and texts line up), button centred */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .wrap { max-width: 60rem; padding: 2.5rem 2rem 3rem; }
+  .blocks { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; column-gap: 2rem; }
+  .blocks section { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+  .blocks h2, .blocks p { margin: 0 0 .5rem; }
+  .cta { margin-top: 2rem; text-align: center; }
+}
+
+/* Desktop: text left, phone right. In a low window the phone shrinks to fit above the disclaimer bar. */
+@media (min-width: 1024px) {
+  .wrap {
+    display: grid;
+    grid-template-columns: 1fr 23rem;
+    grid-template-rows: auto auto 1fr;
+    column-gap: 4rem;
+    max-width: 1100px;
+    padding: clamp(1.5rem, calc((100vh - 46rem) / 2), 11rem) 1.25rem 3rem;
+  }
+  main { display: contents; }
+  header { text-align: left; }
+  .blocks, .cta { grid-column: 1; }
+  .blocks h2 { margin: 1.25rem 0 0; }
+  .blocks p { margin: .25rem 0 0; }
+  .cta p { margin: .75rem 0 0; }
+  .cta p:first-child { margin-top: 1.25rem; }
+  .phone { grid-column: 2; grid-row: 1 / -1; align-self: start; margin: 0; }
+  .screen { height: min(36rem, calc(100vh - 7.5rem)); }
+}

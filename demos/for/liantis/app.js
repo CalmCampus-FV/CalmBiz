@@ -20,6 +20,7 @@
     var views = document.querySelectorAll(".view");
     for (var i = 0; i < views.length; i++) views[i].hidden = views[i].id !== "v-" + name;
     if (name === "weeks") renderWeeks();
+    document.querySelector("#v-" + name + " .scroll").scrollTop = 0;
     var heading = document.querySelector("#v-" + name + " h2");
     if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus({ preventScroll: true }); }
   }
