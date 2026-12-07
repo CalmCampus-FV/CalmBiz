@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- CalmTeams by CalmCampus: unlisted demo for Liantis (Dutch). Not linked from anywhere, not in any sitemap.
-     The check-in reuses the BubblyDoo demo (app.js); its dynamic strings live in strings.js. -->
+     The check-in builds on the BubblyDoo demo (app.js), plus a screen with made-up phone data and "Jouw week".
+     Its dynamic strings live in strings.js. -->
 <html lang="nl">
 <head>
   <meta charset="UTF-8">
@@ -27,11 +28,11 @@
           <p class="lead">Probeer het uit in de telefoon. Vier ja/nee-vragen over de afgelopen week, die je allemaal kunt overslaan. Het duurt minder dan een minuut.</p>
           <ol class="steps">
             <li>Start de check-in.</li>
-            <li>Beantwoord vier vragen over de afgelopen week, of sla ze over.</li>
-            <li>Bekijk een privéoverzicht met plekken waar je terechtkunt als je met iemand wilt praten.</li>
+            <li>Beantwoord vier vragen over de afgelopen week, of sla ze over, en zie wat de telefoon zou meenemen.</li>
+            <li>Bekijk hoe je week eruitzag, met plekken waar je terechtkunt.</li>
             <li>Bekijk het privacyscherm en je weken, en wis alles.</li>
           </ol>
-          <p class="muted">In deze demo worden je antwoorden bewaard in de lokale opslag van deze browser, op dit toestel. Er wordt niets verstuurd.</p>
+          <p class="muted">In deze demo worden je antwoorden bewaard in de lokale opslag van deze browser, op dit toestel. Er wordt niets verstuurd. De telefoongegevens zijn verzonnen voorbeelden: de demo leest niets uit je telefoon.</p>
         </section>
 
         <div class="phone-col">
@@ -65,11 +66,27 @@
                 <button class="btn quiet" type="button" data-go="back">Terug</button>
               </section>
 
+              <section class="view" id="v-data" aria-labelledby="h-data" hidden>
+                <p class="example">Voorbeeldgegevens. In de app zou dit van je eigen telefoon komen en de telefoon nooit verlaten.</p>
+                <p class="muted">De app zou slaap, stappen, schermtijd en locatie combineren met je antwoorden, alleen op de telefoon.</p>
+                <h2 id="h-data">Wat de telefoon meeneemt</h2>
+                <ul class="data-cards">
+                  <li class="card"><strong>Slaap</strong> Gemiddeld 6u10, laat naar bed</li>
+                  <li class="card"><strong>Stappen</strong> Gemiddeld 3.200 per dag</li>
+                  <li class="card"><strong>Schermtijd</strong> 5u40 per dag, veel 's avonds</li>
+                  <li class="card"><strong>Locatie</strong> Vooral thuis en werk, weinig andere plekken</li>
+                </ul>
+                <div class="spacer"></div>
+                <button class="btn primary" type="button" data-go="result">Bekijk je week</button>
+                <button class="btn quiet" type="button" data-go="back">Terug</button>
+              </section>
+
               <section class="view" id="v-nudge" aria-labelledby="h-nudge" hidden>
                 <p class="app-name">Deze week</p>
-                <h2 id="h-nudge">Bedankt</h2>
-                <div id="nudge-summary"></div>
-                <p>Wil je met iemand praten, dan kun je hier terecht. Dit is geen diagnose, en het hoeft niet.</p>
+                <h2 id="h-nudge">Jouw week</h2>
+                <p id="week-summary"></p>
+                <p class="muted">Gemaakt met voorbeeldgegevens en je eigen antwoorden.</p>
+                <p id="week-talk"></p>
                 <ul class="support-list">
                   <li>Iemand die je vertrouwt op het werk, zoals de zaakvoerder of een collega</li>
                   <li>Je huisarts</li>
@@ -77,6 +94,7 @@
                   <li><a href="https://www.tele-onthaal.be">Tele-Onthaal</a>: bel <a href="tel:106">106</a>, anoniem, 24/7</li>
                   <li class="emergency">In een noodgeval: bel <a href="tel:112">112</a></li>
                 </ul>
+                <p class="muted">Wij zijn geen medische professionals. CalmTeams stelt geen diagnose. Bij zorgen raden we sterk aan om met een arts of je huisarts te praten.</p>
                 <p class="saved">Alleen op deze telefoon bewaard.</p>
                 <button class="btn primary" type="button" data-go="welcome">Klaar</button>
                 <div class="links">
@@ -88,9 +106,10 @@
               <section class="view" id="v-privacy" aria-labelledby="h-privacy" hidden>
                 <p class="app-name">Privacy</p>
                 <h2 id="h-privacy">Je antwoorden zijn van jou</h2>
-                <p><strong>Antwoorden blijven op de telefoon. Je werkgever en Liantis krijgen er geen enkel te zien. Geen antwoorden, geen scores, geen gebruiksgegevens.</strong></p>
+                <p><strong>Antwoorden en telefoongegevens blijven op de telefoon. Je werkgever en Liantis krijgen er niets van te zien. Geen antwoorden, geen scores, geen gebruiksgegevens.</strong></p>
                 <ul>
                   <li>Je antwoorden worden alleen op dit toestel bewaard en nooit naar je werkgever, naar Liantis of naar ons gestuurd.</li>
+                  <li>Ook slaap, stappen, schermtijd en locatie zouden alleen op de telefoon blijven.</li>
                   <li>Geen account, geen analytics, geen trackers.</li>
                   <li>Je kunt op elk moment alles wissen.</li>
                 </ul>
@@ -130,8 +149,8 @@
         <p class="lead narrow">In een klein team is er vaak geen HR-afdeling. De zaakvoerder doet het personeelswerk er zelf bij. Zo zou het kunnen werken: de zaakvoerder biedt de check-in aan via de preventieadviseur, en medewerkers kiezen zelf of ze hem gebruiken.</p>
 
         <h2>Privacy</h2>
-        <p class="privacy-lead">Antwoorden blijven op de telefoon. Niets over een individuele medewerker wordt gedeeld met de werkgever of met Liantis.</p>
-        <p class="muted narrow">Geen antwoorden, geen scores, geen gebruiksgegevens. De check-in duurt minder dan een minuut: vier ja/nee-vragen over de afgelopen week, die je allemaal kunt overslaan. Het is geen score en geen diagnose.</p>
+        <p class="privacy-lead">Antwoorden en telefoongegevens blijven op de telefoon. Niets over een individuele medewerker wordt gedeeld met de werkgever of met Liantis.</p>
+        <p class="muted narrow">Geen antwoorden, geen scores, geen gebruiksgegevens. De check-in duurt minder dan een minuut: vier ja/nee-vragen over de afgelopen week, die je allemaal kunt overslaan. De app zou je antwoorden combineren met slaap, stappen, schermtijd en locatie, alleen op de telefoon. Het is geen score en geen diagnose.</p>
 
         <div class="cols">
           <section class="panel">
@@ -176,6 +195,7 @@
     </main>
 
     <footer>
+      <p class="disclaimer">Wij zijn geen medische professionals. CalmTeams stelt geen diagnose. Bij zorgen raden we sterk aan om met een arts of je huisarts te praten.</p>
       <p class="disclaimer">We zijn studenten. CalmCampus stelt geen diagnose en behandelt niet. In een noodgeval: bel 112.</p>
     </footer>
   </div>

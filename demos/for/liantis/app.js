@@ -71,22 +71,29 @@
     show("nudge");
   }
 
+  // "a, b en c"
+  function join(parts) {
+    return parts.length < 2 ? parts.join("") : parts.slice(0, -1).join(", ") + " en " + parts[parts.length - 1];
+  }
+
+  // "Jouw week": plain words from the fixed example phone data and the real answers.
+  // The example data is always the same, so together it counts as one heavy signal and each "ja" as one more.
+  // Counting the four cards apart would make every week look rough, whatever the visitor answers.
   function renderNudge() {
-    var box = $("nudge-summary");
-    box.textContent = "";
-    var yes = yesShorts(answers);
-    var p = document.createElement("p");
-    p.textContent = t(yes.length ? "nudge.yes" : "nudge.none");
-    box.appendChild(p);
-    if (yes.length) {
-      var ul = document.createElement("ul");
-      yes.forEach(function (s) {
-        var li = document.createElement("li");
-        li.textContent = s;
-        ul.appendChild(li);
-      });
-      box.appendChild(ul);
-    }
+    var yes = [];
+    var no = 0;
+    answers.forEach(function (a, i) {
+      if (a === "yes") yes.push(t("q" + (i + 1) + ".week"));
+      if (a === "no") no++;
+    });
+    var said;
+    if (yes.length) said = t("week.yes", { list: join(yes) });
+    else if (no === COUNT) said = t("week.allno");
+    else if (no) said = t("week.no");
+    else said = t("week.skipped");
+    $("week-summary").textContent = t("week.phone") + " " + said;
+    var rough = 1 + yes.length >= 2;
+    $("week-talk").textContent = t(rough ? "week.rough" : "week.ok");
   }
 
   function renderWeeks() {
@@ -125,8 +132,11 @@
         renderQuestion();
         show("question");
       } else if (target === "back") {
-        if (index === 0) { show("welcome"); }
+        if (current === "data") { renderQuestion(); show("question"); }
+        else if (index === 0) { show("welcome"); }
         else { index--; renderQuestion(); }
+      } else if (target === "result") {
+        finish();
       } else {
         show(target);
       }
@@ -137,7 +147,7 @@
       var value = ans.getAttribute("data-answer");
       answers[index] = value === "skip" ? null : value;
       if (index < COUNT - 1) { index++; renderQuestion(); }
-      else { finish(); }
+      else { show("data"); }
     }
   });
 
