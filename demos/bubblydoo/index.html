@@ -26,8 +26,8 @@
     <main class="layout">
       <section>
         <h1 data-i18n="intro.h1">A weekly check-in, as it could look for BubblyDoo's team</h1>
-        <p class="note" data-i18n-html="intro.note"><strong>This is a demo.</strong> It is not an official BubblyDoo app and not a product in use at BubblyDoo. It shows how a weekly staff check-in from CalmTeams by CalmCampus could look.</p>
-        <p class="lead" data-i18n="intro.lead">Try it in the phone. Four yes/no questions, each one can be skipped, and it takes less than a minute.</p>
+        <p class="note" data-i18n-html="intro.note"><strong>This is a demo.</strong> It is not an official BubblyDoo app and not a product in use at BubblyDoo. It shows how a weekly staff check-in from CalmTeams by CalmCampus could look. It is a student prototype, and there is no partnership with BubblyDoo.</p>
+        <p class="lead" data-i18n="intro.lead">Try it on the phone. Four yes/no questions, each one can be skipped, and it takes less than a minute.</p>
         <ol class="steps">
           <li data-i18n="intro.s1">Start the check-in.</li>
           <li data-i18n="intro.s2">Answer or skip four questions about this past week.</li>
@@ -39,7 +39,7 @@
       </section>
 
       <div class="phone-col">
-        <div class="phone" aria-label="Phone preview of the check-in" data-i18n-aria="phone.label">
+        <div class="phone" role="group" aria-label="Phone preview of the check-in" data-i18n-aria="phone.label">
           <div class="screen">
             <div class="notch" aria-hidden="true"></div>
 
@@ -97,6 +97,7 @@
                 <li data-i18n="privacy.b1">Your answers are stored only on this device and never sent to BubblyDoo or to us.</li>
                 <li data-i18n="privacy.b2">No account, no analytics, no trackers.</li>
                 <li data-i18n="privacy.b3">You can delete everything at any time.</li>
+                <li data-i18n="privacy.b4">The app is designed to also read health data, such as sleep and steps, and screen time, only on the phone. That is planned and not in the current version yet.</li>
               </ul>
               <p class="muted" data-i18n="privacy.backup">If you back up your iPhone, the backup may include app data, like any other app. CalmCampus never receives a copy.</p>
               <div class="spacer"></div>
@@ -130,10 +131,11 @@
     </main>
 
     <footer>
-      <p data-i18n-html="footer.made">CalmTeams by CalmCampus is made by Florian Braùn and Hélène David, founders. Contact: <a href="mailto:contact@calmcampus.app">contact@calmcampus.app</a>. More at <a href="https://calmcampus.app/companies/">calmcampus.app/companies</a>.</p>
-      <p class="disclaimer" data-i18n="disclaimer">We are students, not medical professionals. CalmCampus does not diagnose or treat. If you need help, we strongly suggest a doctor, your occupational health service or another support service. If you are in crisis, contact your local emergency number.</p>
+      <p data-i18n-html="footer.made">CalmTeams by CalmCampus is made by Florian Braùn and Hélène David, founders. Contact: <a href="mailto:florian@calmcampus.app">florian@calmcampus.app</a>. More at <a href="https://calmcampus.app/companies/">calmcampus.app/companies</a>.</p>
+      <p class="disclaimer" data-i18n="disclaimer">We are students, not medical professionals. CalmCampus does not diagnose or treat. If you need help, we strongly suggest a doctor, your occupational health service or another support service. If you are in crisis, call 112.</p>
     </footer>
   </div>
+  <aside class="disclaimer-bar" data-i18n="disclaimer.bar">We are students, not medical professionals, and we strongly suggest speaking to a doctor, your occupational health service or a support service if you are struggling.</aside>
   <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>

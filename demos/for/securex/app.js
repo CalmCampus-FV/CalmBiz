@@ -160,10 +160,12 @@
   $("delete-no").addEventListener("click", function () {
     $("delete-step1").hidden = false;
     $("delete-step2").hidden = true;
+    $("delete-ask").focus();
   });
   $("delete-yes").addEventListener("click", function () {
     try { localStorage.removeItem(KEY); } catch (e) { /* nothing to delete */ }
     deleted = true;
     renderWeeks();
+    $("h-weeks").focus({ preventScroll: true });
   });
 })();

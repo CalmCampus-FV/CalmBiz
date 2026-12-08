@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!-- The general company demo: no company name, linked from the root page. English by default, Dutch and French
+     via the toggle or ?lang=nl / ?lang=fr. Strings live in i18n.js; the English text is also written here, so the
+     page reads fine before the script runs. Securex check-in, plus the Liantis example data and "Your week". -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>CalmTeams by CalmCampus: the general demo for companies</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-i18n-title="title">
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <p class="eyebrow" data-i18n="header">CalmTeams by CalmCampus, the general demo</p>
+        <p class="prepared" data-i18n="prepared">Student prototype. A general demo, not made for one company.</p>
+      </div>
+      <div class="lang" role="group" aria-label="Language" data-i18n-aria="lang.group">
+        <button type="button" data-lang="nl" aria-pressed="false" lang="nl">NL</button>
+        <button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR</button>
+        <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="layout">
+        <section>
+          <h1 data-i18n="intro.h1">A private weekly check-in for staff, as it could look at your organisation</h1>
+          <p class="note" data-i18n-html="intro.note"><strong>This is a demo with made-up example data.</strong> There is no workplace version yet, and no company uses CalmTeams.</p>
+          <p class="lead" data-i18n="intro.try">Try it on the phone. Up to four quick questions about the past week, each one can be skipped, and it takes less than a minute.</p>
+          <ol class="steps">
+            <li data-i18n="intro.s1">Start the check-in.</li>
+            <li data-i18n="intro.s2">Answer the questions, or skip them.</li>
+            <li data-i18n="intro.s3">See the example phone data and a general picture of your week.</li>
+            <li data-i18n="intro.s4">Check the privacy screen and your weeks, and delete everything.</li>
+          </ol>
+          <p class="muted" data-i18n="intro.local">In this demo, your answers are kept in this browser's local storage on this device. Nothing is sent anywhere.</p>
+        </section>
+
+        <div class="phone-col">
+          <div class="phone" role="group" aria-label="Phone preview of the check-in" data-i18n-aria="phone.label">
+            <div class="screen">
+              <div class="notch" aria-hidden="true"></div>
+
+              <section class="view" id="v-welcome" aria-labelledby="h-welcome">
+                <div class="content">
+                  <p class="app-name">CalmTeams by CalmCampus</p>
+                  <h2 id="h-welcome" data-i18n="welcome.h">Your weekly check-in</h2>
+                  <p data-i18n="welcome.p">Up to four questions about your week, together with what your phone would add. Everything stays on your phone.</p>
+                  <ol class="start-steps">
+                    <li class="card" data-i18n="welcome.s1">Four questions about your week</li>
+                    <li class="card" data-i18n="welcome.s2">What your phone would add</li>
+                    <li class="card" data-i18n="welcome.s3">Your week</li>
+                  </ol>
+                </div>
+                <button class="btn primary" type="button" data-go="start" data-i18n="welcome.start">Start</button>
+                <div class="links">
+                  <button type="button" data-go="privacy" data-i18n="nav.privacy">Privacy</button>
+                  <button type="button" data-go="weeks" data-i18n="nav.weeks">Your weeks</button>
+                </div>
+              </section>
+
+              <section class="view" id="v-question" aria-labelledby="h-question" hidden>
+                <div class="content">
+                  <p class="progress" id="q-progress">Question 1 of 4</p>
+                  <div class="bar" aria-hidden="true"><span id="q-bar"></span></div>
+                  <h2 id="h-question" data-i18n="q.h">This past week</h2>
+                  <p class="question" id="q-text" aria-live="polite"></p>
+                </div>
+                <div class="row">
+                  <button class="btn primary" type="button" data-answer="yes" data-i18n="q.yes">Yes</button>
+                  <button class="btn primary" type="button" data-answer="no" data-i18n="q.no">No</button>
+                </div>
+                <button class="btn" type="button" data-answer="skip" data-i18n="q.skip">Skip this question</button>
+                <button class="btn quiet" type="button" data-go="back" data-i18n="q.back">Back</button>
+              </section>
+
+              <section class="view" id="v-data" aria-labelledby="h-data" hidden>
+                <div class="content">
+                  <p class="example" data-i18n="data.example">Example data. In the app this would come from your own phone and never leave it.</p>
+                  <h2 id="h-data" data-i18n="data.h">What your phone would add</h2>
+                  <ul class="data-cards">
+                    <li class="card"><strong data-i18n="data.sleep.h">Sleep</strong> <span data-i18n="data.sleep">About 6 h 10 a night, often late to bed</span></li>
+                    <li class="card"><strong data-i18n="data.steps.h">Steps</strong> <span data-i18n="data.steps">About 3,200 a day</span></li>
+                    <li class="card"><strong data-i18n="data.screen.h">Screen time</strong> <span data-i18n="data.screen">5 h 40 a day, a lot in the evening</span></li>
+                  </ul>
+                  <p class="muted small" data-i18n="data.planned">The iPhone app is designed to read health data, such as sleep and steps, and screen time, only on the phone. Reading phone data is planned and not in the current version yet.</p>
+                </div>
+                <button class="btn primary" type="button" data-go="result" data-i18n="data.next">See your week</button>
+                <button class="btn quiet" type="button" data-go="back" data-i18n="q.back">Back</button>
+              </section>
+
+              <section class="view" id="v-nudge" aria-labelledby="h-nudge" hidden>
+                <div class="content">
+                  <p class="app-name" data-i18n="week.eyebrow">This week</p>
+                  <h2 id="h-nudge" data-i18n="week.h">Your week</h2>
+                  <p id="week-summary"></p>
+                  <p class="muted" data-i18n="week.example">With example data.</p>
+                  <p id="week-talk"></p>
+                  <p data-i18n="week.free">This is not a diagnosis, and you do not have to.</p>
+                  <p class="muted small" data-i18n="support.label">Example list: each organisation chooses what appears here.</p>
+                  <ul class="support-list">
+                    <li data-i18n="support.trust">Someone you trust at work, like your manager or a colleague</li>
+                    <li data-i18n="support.hr">HR, or your confidential counsellor (vertrouwenspersoon / personne de confiance)</li>
+                    <li data-i18n="support.eap">Your employee assistance programme or outside counsel, if your employer offers one</li>
+                    <li data-i18n="support.gp">Your GP (huisarts / médecin généraliste)</li>
+                    <li data-i18n-html="support.tele"><a href="https://www.tele-onthaal.be">Tele-Onthaal</a>: call <a href="tel:106">106</a> (in Dutch) or <a href="https://www.tele-accueil.be">Télé-Accueil</a>: call <a href="tel:107">107</a> (in French), anonymous, 24/7</li>
+                    <li class="emergency" data-i18n-html="support.112">In an emergency: call <a href="tel:112">112</a></li>
+                  </ul>
+                  <p class="muted small" data-i18n="disclaimer">We are students, not medical professionals. CalmTeams does not diagnose or treat. If you are struggling, we strongly suggest speaking to a doctor, HR or your occupational health service. In an emergency, call 112.</p>
+                  <p class="saved" data-i18n="week.saved">Saved on this phone only.</p>
+                </div>
+                <button class="btn primary" type="button" data-go="welcome" data-i18n="week.done">Done</button>
+                <div class="links">
+                  <button type="button" data-go="privacy" data-i18n="nav.privacy">Privacy</button>
+                  <button type="button" data-go="weeks" data-i18n="nav.weeks">Your weeks</button>
+                </div>
+              </section>
+
+              <section class="view" id="v-privacy" aria-labelledby="h-privacy" hidden>
+                <div class="content">
+                  <p class="app-name" data-i18n="privacy.eyebrow">Privacy</p>
+                  <h2 id="h-privacy" data-i18n="privacy.h">Your answers are yours</h2>
+                  <p><strong data-i18n="privacy.lead">Your answers and phone data stay on this phone. Your employer sees nothing: no answers, no scores, no usage data.</strong></p>
+                  <ul>
+                    <li data-i18n="privacy.b1">Your answers are stored only on this device and never sent to your employer or to us.</li>
+                    <li data-i18n="privacy.b2">No account, no analytics, no trackers.</li>
+                    <li data-i18n="privacy.b3">You can delete everything at any time.</li>
+                    <li data-i18n="data.planned">The iPhone app is designed to read health data, such as sleep and steps, and screen time, only on the phone. Reading phone data is planned and not in the current version yet.</li>
+                  </ul>
+                  <p class="muted" data-i18n="privacy.backup">If you back up your iPhone, the backup may include app data, like any other app. CalmCampus never receives a copy.</p>
+                </div>
+                <button class="btn" type="button" data-go="weeks" data-i18n="privacy.weeks">Your weeks and delete everything</button>
+                <button class="btn quiet" type="button" data-go="welcome" data-i18n="back.start">Back to start</button>
+              </section>
+
+              <section class="view" id="v-weeks" aria-labelledby="h-weeks" hidden>
+                <div class="content">
+                  <p class="app-name" data-i18n="weeks.eyebrow">Optional</p>
+                  <h2 id="h-weeks" data-i18n="weeks.h">Your weeks</h2>
+                  <p class="muted" data-i18n="weeks.p">Only on this phone. Shown so you can look back if you want to.</p>
+                  <ul class="weeks" id="weeks-list"></ul>
+                  <p id="weeks-empty" data-i18n="weeks.empty" hidden>Nothing saved yet.</p>
+                </div>
+                <div id="delete-step1">
+                  <button class="btn danger" type="button" id="delete-ask" data-i18n="delete.ask">Delete everything</button>
+                </div>
+                <div id="delete-step2" hidden>
+                  <p data-i18n-html="delete.confirm"><strong>Delete every saved week from this phone?</strong> This cannot be undone.</p>
+                  <div class="row">
+                    <button class="btn danger primary" type="button" id="delete-yes" data-i18n="delete.yes">Delete</button>
+                    <button class="btn" type="button" id="delete-no" data-i18n="delete.no">Cancel</button>
+                  </div>
+                </div>
+                <p class="status" id="delete-status" role="status"></p>
+                <button class="btn quiet" type="button" data-go="welcome" data-i18n="back.start">Back to start</button>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="below">
+        <h2 data-i18n="choose.h">Each organisation chooses</h2>
+        <ul class="steps narrow">
+          <li data-i18n="choose1">The support the check-in points to: HR, a confidential counsellor, an employee assistance programme or outside counsel, the GP, a helpline.</li>
+          <li data-i18n="choose2">The wording of up to four questions.</li>
+          <li data-i18n="choose3">Whether the questions are yes/no or on a scale of 1 to 5. This demo shows the yes/no version.</li>
+        </ul>
+
+        <h2 data-i18n="sides.h">What the employer would and would not see</h2>
+        <p class="narrow" data-i18n="sides.p">As in the demo: the check-in is for the employee. The employer and the HR team stay outside it.</p>
+        <div class="cols">
+          <section class="panel">
+            <h3 data-i18n="get.h">What the organisation would get</h3>
+            <ul>
+              <li data-i18n="get1">A check-in that points staff to support they can already turn to, at work and outside it.</li>
+              <li data-i18n="get2">A say in the support it points to and in how the questions are worded.</li>
+            </ul>
+          </section>
+          <section class="panel">
+            <h3 data-i18n="not.h">What it would not get</h3>
+            <ul>
+              <li data-i18n="not1">Any answers, scores or usage data about people or teams, not even averages.</li>
+              <li data-i18n="not2">A dashboard.</li>
+              <li data-i18n="not3">A promise of results.</li>
+            </ul>
+          </section>
+        </div>
+
+        <h2 data-i18n="setup.h">How setup would work</h2>
+        <ol class="steps narrow">
+          <li data-i18n="setup1">The organisation tells us which support the check-in should point to.</li>
+          <li data-i18n="setup2">Staff install it on their own phone, if they want to.</li>
+          <li data-i18n="setup3">Nobody is asked whether they did, or how it went.</li>
+          <li data-i18n="setup4">We test the wording with a few staff first.</li>
+        </ol>
+
+        <h2 data-i18n="who.h">Who we are</h2>
+        <p class="narrow" data-i18n="who.p">CalmCampus is built by two student founders: Florian Braùn, who studies Applied Computer Science (AI &amp; Data Engineering), and Hélène David, who studies International Business Management (Marketing). Semi-finalist of the KICK Challenge 2026 (KU Leuven). It is a student prototype, with no customers or results. It is not in use anywhere and there are no partnerships. Today the app is iPhone only and not yet on the App Store.</p>
+
+        <div class="cta">
+          <h2 data-i18n="cta.h">A 20-minute call?</h2>
+          <p data-i18n="cta.p">We would like to hear how this would fit next to the support you already offer.</p>
+          <a class="btn primary" href="https://calendar.app.google/NNy3jPpwusD2g5699" target="_blank" rel="noopener" data-i18n="cta.btn">Book a 20-minute call</a>
+          <p class="cta-mail"><small><span data-i18n="cta.mail">Or email us:</span> <a href="mailto:florian@calmcampus.app?subject=CalmTeams%20general%20demo">florian@calmcampus.app</a></small></p>
+          <p class="cta-more"><a href="https://calmcampus.app/companies/" data-i18n="cta.more">More about CalmTeams</a></p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer data-i18n="disclaimer">We are students, not medical professionals. CalmTeams does not diagnose or treat. If you are struggling, we strongly suggest speaking to a doctor, HR or your occupational health service. In an emergency, call 112.</footer>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

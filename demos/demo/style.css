@@ -1,0 +1,185 @@
+/* CalmTeams by CalmCampus: the general company demo. Securex demo styles, plus the Liantis phone screens. */
+:root {
+  --cream: #f5ead8;
+  --cream-deep: #ecdcc2;
+  --paper: #fffaf2;
+  --sage: #2b5d4f;
+  --sage-soft: #dfe7df;
+  --text: #2b2a28;
+  --muted: #5b574f;
+  --line: #d9c9ad;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-bottom: 10rem; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.55;
+}
+a { color: var(--sage); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--sage); outline-offset: 2px; }
+
+.wrap { max-width: 64rem; margin: 0 auto; padding: 2.5rem 1.25rem 2rem; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+/* Very narrow phones: the language switch drops under the title instead of sticking out. */
+@media (max-width: 360px) { .top { flex-wrap: wrap; } }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); padding: .15rem; flex: none; }
+.lang button { font: inherit; font-size: .85rem; font-weight: 650; letter-spacing: .04em; color: var(--muted); background: none; border: 0; border-radius: 999px; min-width: 2.75rem; min-height: 2.75rem; padding: .3rem .75rem; cursor: pointer; }
+.lang button[aria-pressed="true"] { color: #fff; background: var(--sage); }
+.eyebrow {
+  margin: 0;
+  font-size: .8rem;
+  font-weight: 650;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+.prepared {
+  display: inline-block;
+  margin: .5rem 0 0;
+  padding: .2rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: .85rem;
+  color: var(--muted);
+  background: var(--paper);
+}
+h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; margin: 1rem 0 .75rem; letter-spacing: -.01em; }
+h2 { font-size: 1.25rem; margin: 2rem 0 .5rem; }
+.lead { font-size: 1.1rem; max-width: 38rem; }
+.note {
+  max-width: 38rem;
+  padding: .75rem 1rem;
+  border-left: 3px solid var(--sage);
+  background: var(--paper);
+  border-radius: 0 .5rem .5rem 0;
+}
+.muted { color: var(--muted); }
+
+/* Check-in page: intro beside the phone */
+.layout { display: grid; gap: 2.5rem; align-items: start; }
+@media (min-width: 52rem) {
+  .layout { grid-template-columns: 1fr 23rem; }
+  .phone-col { position: sticky; top: 1.5rem; }
+}
+.steps { padding-left: 1.2rem; }
+.steps li { margin: .3rem 0; }
+
+/* Phone frame */
+.phone {
+  width: 100%;
+  max-width: 23rem;
+  margin: 0 auto;
+  padding: .7rem;
+  border-radius: 2.6rem;
+  background: var(--text);
+  box-shadow: 0 1.5rem 3rem -1.5rem rgba(43, 42, 40, .45);
+}
+.screen {
+  position: relative;
+  min-height: 36rem;
+  border-radius: 2rem;
+  background: var(--paper);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.notch { width: 6rem; height: 1.3rem; margin: .5rem auto 0; border-radius: 999px; background: var(--text); flex: none; }
+.view { flex: 1; display: flex; flex-direction: column; padding: 1.4rem 1.4rem 1.2rem; }
+.view[hidden] { display: none; }
+.view h2 { margin: .4rem 0 .6rem; font-size: 1.35rem; line-height: 1.25; }
+.view h3 { margin: 1.1rem 0 .4rem; font-size: 1rem; }
+.view p, .view li { font-size: .97rem; }
+.view ul { padding-left: 1.1rem; margin: .4rem 0; }
+.view .app-name { margin: 0; font-size: .75rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--sage); }
+/* The phone grows with its text, so nothing is hidden; the buttons stay at the bottom. */
+.view .content { flex: 1; }
+.view .small { font-size: .85rem; }
+.progress { font-size: .85rem; color: var(--muted); margin: 0; }
+.bar { height: .3rem; border-radius: 999px; background: var(--cream-deep); margin: .5rem 0 1.4rem; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--sage); transition: width .25s ease; }
+.question { font-size: 1.2rem; font-weight: 600; line-height: 1.35; margin: .2rem 0 1.5rem; }
+
+.btn {
+  display: block;
+  width: 100%;
+  margin: .5rem 0 0;
+  padding: .85rem 1rem;
+  border: 1.5px solid var(--sage);
+  border-radius: .9rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--sage);
+  background: transparent;
+  cursor: pointer;
+  text-align: center;
+}
+.btn.primary { color: #fff; background: var(--sage); }
+.btn.quiet { border-color: transparent; font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+.btn.danger { border-color: #8a3b2e; color: #8a3b2e; }
+.btn.danger.primary { color: #fff; background: #8a3b2e; }
+.btn:hover { filter: brightness(.95); }
+.row { display: flex; gap: .5rem; }
+.row .btn { flex: 1; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; margin-top: .3rem; font-size: .9rem; }
+.links button { font: inherit; color: var(--sage); background: none; border: 0; min-height: 2.75rem; white-space: nowrap; padding: .2rem; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+
+.card { margin: .6rem 0; padding: .8rem .9rem; border: 1px solid var(--line); border-radius: .8rem; background: #fff; }
+.support-list { list-style: none; padding: 0 !important; }
+.support-list li { margin: .45rem 0; padding: .6rem .75rem; border: 1px solid var(--line); border-radius: .7rem; background: #fff; }
+.support-list li.emergency { border-color: var(--sage); }
+.emergency { font-weight: 600; }
+.saved { font-size: .85rem; color: var(--sage); font-weight: 600; }
+.weeks { list-style: none; padding: 0 !important; }
+.weeks li { margin: .5rem 0; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: .7rem; background: #fff; }
+.weeks .when { font-weight: 600; display: block; }
+.status { min-height: 1.4em; font-size: .9rem; color: var(--sage); }
+
+/* Blocks under the phone */
+.cols { display: grid; gap: 1rem 2rem; }
+@media (min-width: 46rem) { .cols { grid-template-columns: 1fr 1fr; } }
+.panel { padding: 1.1rem 1.3rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--paper); }
+.panel h2 { margin-top: 0; }
+.panel ul { padding-left: 1.1rem; margin: .4rem 0 0; }
+.panel li { margin: .35rem 0; }
+.narrow { max-width: 42rem; }
+
+/* Disclaimer: always in view at the bottom */
+footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  padding: .6rem 1.25rem calc(.6rem + env(safe-area-inset-bottom));
+  font-size: .85rem;
+  line-height: 1.4;
+  text-align: center;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 30rem) { footer { padding-left: .75rem; padding-right: .75rem; font-size: .78rem; line-height: 1.35; } }
+
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+.view h2[tabindex="-1"]:focus { outline: none; }
+
+.below { margin-top: 3rem; }
+.cta { margin: 2.5rem 0 0; padding: 1.4rem 1.5rem; border-radius: 1rem; background: var(--sage-soft); max-width: 44rem; }
+.cta h2 { margin-top: 0; }
+.cta .btn { display: inline-block; width: auto; text-decoration: none; padding: .8rem 1.4rem; }
+.panel h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
+.cta .cta-mail { margin: .6rem 0 0; color: var(--muted); }
+.cta .cta-more { margin: .75rem 0 0; font-size: .95rem; }
+
+/* Welcome screen: three numbered steps */
+.start-steps { list-style: none; counter-reset: step; margin: 1.2rem 0 .5rem; padding: 0; }
+.start-steps li { counter-increment: step; margin: .4rem 0; padding: .6rem .75rem; }
+.start-steps li::before { content: counter(step); margin-right: .75rem; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--sage); }
+
+/* Example phone data and "Your week" */
+.view .example { margin: 0 0 .8rem; padding: .6rem .75rem; border: 1px dashed var(--sage); border-radius: .7rem; font-size: .9rem; font-weight: 600; }
+.view .data-cards { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.view .data-cards li { margin: 0; padding: .6rem .7rem; font-size: .9rem; }
+.view .data-cards li:last-child { grid-column: 1 / -1; }
+.data-cards strong { display: block; color: var(--sage); }
+#week-talk { font-weight: 600; }
