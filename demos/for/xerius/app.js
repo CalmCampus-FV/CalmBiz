@@ -1,4 +1,4 @@
-// CalmCampus: unlisted check-in demo for Xerius (same flow as the BubblyDoo demo).
+// CalmTeams by CalmCampus: unlisted check-in demo for Xerius (same flow as the BubblyDoo demo).
 // Everything stays in this browser's localStorage. Nothing is sent anywhere.
 // All text comes from i18n.js (Dutch / French / English).
 (function () {
@@ -160,10 +160,12 @@
   $("delete-no").addEventListener("click", function () {
     $("delete-step1").hidden = false;
     $("delete-step2").hidden = true;
+    $("delete-ask").focus();
   });
   $("delete-yes").addEventListener("click", function () {
     try { localStorage.removeItem(KEY); } catch (e) { /* nothing to delete */ }
     deleted = true;
     renderWeeks();
+    $("h-weeks").focus({ preventScroll: true });
   });
 })();

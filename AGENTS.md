@@ -1,12 +1,13 @@
 # CalmBiz
 
-CalmBiz holds the CalmCampus demos and prototypes for companies (staff wellbeing, aimed at employers). It is new: there are no company demos yet. University demos live in [CalmCampus-FV/CalmUni](https://github.com/CalmCampus-FV/CalmUni), the website (including [cc.braunf.com/companies/](https://cc.braunf.com/companies/)) in [CalmCampus-FV/CalmWeb](https://github.com/CalmCampus-FV/CalmWeb), the iOS app in [CalmCampus-FV/CalmApp](https://github.com/CalmCampus-FV/CalmApp), and the research and design archive in [CalmCampus-FV/CalmCampus](https://github.com/CalmCampus-FV/CalmCampus).
+CalmBiz holds the CalmCampus demos and prototypes for companies (staff wellbeing, aimed at employers). There is one general demo (`/demo/`, no company name) and four company demos: BubblyDoo (`/bubblydoo/`), Liantis (`/for/liantis/`), Securex (`/for/securex/`) and Xerius (`/for/xerius/`). University demos live in [CalmCampus-FV/CalmUni](https://github.com/CalmCampus-FV/CalmUni), the website (including [calmcampus.app/companies/](https://calmcampus.app/companies/)) in [CalmCampus-FV/CalmWeb](https://github.com/CalmCampus-FV/CalmWeb), the iOS app in [CalmCampus-FV/CalmApp](https://github.com/CalmCampus-FV/CalmApp), and the research and design archive in [CalmCampus-FV/CalmCampus](https://github.com/CalmCampus-FV/CalmCampus).
 
 ## Layout
 
-- `demos/<id>/` - one folder per company demo, with an `index.html`, self-contained (relative paths, no files from outside the folder). Empty for now; see `demos/README.md`.
-- `demos/index.html`, `demos/site.css` - the root landing page (no demos yet).
-- `vercel.json` - hosting is Vercel: every push to `main` runs `python3 scripts/check-demos.py` as the build (a failing check blocks the deploy) and serves `demos/` at `https://biz.calmcampus.app/` (custom domain set in the Vercel project). It also sets trailing slashes and the `X-Robots-Tag` headers.
+- `demos/for/<id>/` - one folder per demo made for a named organisation (`liantis`, `securex`, `xerius`), with an `index.html`, self-contained (relative paths, no files from outside the folder). `demos/bubblydoo/` is the one older demo at the root; its link was sent, so it stays there. See `demos/README.md`.
+- `demos/demo/` - the general company demo at `https://biz.calmcampus.app/demo/` (EN/NL/FR, `?lang=nl|fr|en`). It carries no company name.
+- `demos/index.html`, `demos/site.css` - the root landing page; it links to the general demo only.
+- `vercel.json` - hosting is Vercel: every push to `main` runs `python3 scripts/check-demos.py` as the build (a failing check blocks the deploy) and serves `demos/` at `https://biz.calmcampus.app/` (custom domain set in the Vercel project). It also sets trailing slashes, the `X-Robots-Tag` headers and the security headers.
 - `scripts/check-demos.py` - the check CI runs: every demo has an index.html, links resolve, nothing loads from other hosts, the disclaimer is present and the banned wording is absent.
 
 ## Rules for demos
@@ -14,14 +15,17 @@ CalmBiz holds the CalmCampus demos and prototypes for companies (staff wellbeing
 - Plain HTML/CSS/JS, no build step unless a demo really needs one. No backend, no accounts, no analytics, no third-party scripts, fonts or embeds.
 - Answers stay on the device (local storage); nothing is sent anywhere.
 - Never invent content: no fake company names, logos, testimonials, quotes, numbers or results. Labelled example data is allowed only when it is clearly marked Example.
-- Demos are published from this repo's Vercel project (`biz.calmcampus.app/<id>/`). Once a link is sent, never move or rename it.
+- Demos are published from this repo's Vercel project (`biz.calmcampus.app/for/<id>/`). Once a link is sent, never move or rename it.
 
 ## Wording rules (all CalmCampus copy)
 
-- Never claim pilots, results, partnerships or detection. No "early signs", no "stop burnout", no claim that CalmCampus finds burnout or gets people to seek help. Wellness wording only ("supports").
-- Every user-facing surface carries the full disclaimer: we are students, not medical professionals; CalmCampus does not diagnose or treat; we strongly suggest a doctor, occupational health or support service.
+- Never claim pilots, results, partnerships or detection. No claim that CalmCampus notices anything early, finds or stops burnout, or gets people to seek help. It can point to support that already exists, if the person wants.
+- Demos for a named organisation say they are a demo, not a product of that organisation, not used or offered by it, with no partnership.
+- The app is designed to read health data (sleep, steps) and screen time, only on the phone. That is planned and not in the current version: word it conditionally, and never hide it.
+- Company demos are branded "CalmTeams by CalmCampus", use florian@calmcampus.app, and every booking button opens https://calendar.app.google/NNy3jPpwusD2g5699 in a new tab.
+- Every user-facing surface carries the full disclaimer: we are students, not medical professionals; CalmCampus does not diagnose or treat; we strongly suggest a doctor, occupational health, HR or another support service.
 - The check-in takes less than a minute. Data stays on the phone.
-- No em dashes. Names: Florian Braùn (with the ù) and Hélène David.
+- No em or en dashes. Names: Florian Braùn (with the ù) and Hélène David.
 
 ## Commands
 

@@ -5,20 +5,21 @@
   "use strict";
 
   var KEY = "calmteams-lang";
-  var MAIL = '<a href="mailto:contact@calmcampus.app">contact@calmcampus.app</a>';
+  var MAIL = '<a href="mailto:florian@calmcampus.app">florian@calmcampus.app</a>';
   var SITE = '<a href="https://calmcampus.app/companies/">calmcampus.app/companies</a>';
 
   var S = {
     en: {
       "lang.group": "Language",
       "prepared": "Prepared for BubblyDoo",
-      "disclaimer": "We are students, not medical professionals. CalmCampus does not diagnose or treat. If you need help, we strongly suggest a doctor, your occupational health service or another support service. If you are in crisis, contact your local emergency number.",
+      "disclaimer": "We are students, not medical professionals. CalmCampus does not diagnose or treat. If you need help, we strongly suggest a doctor, your occupational health service or another support service. If you are in crisis, call 112.",
+      "disclaimer.bar": "We are students, not medical professionals, and we strongly suggest speaking to a doctor, your occupational health service or a support service if you are struggling.",
 
       // Check-in page
       "title": "CalmTeams by CalmCampus: weekly check-in demo, prepared for BubblyDoo",
       "intro.h1": "A weekly check-in, as it could look for BubblyDoo's team",
-      "intro.note": "<strong>This is a demo.</strong> It is not an official BubblyDoo app and not a product in use at BubblyDoo. It shows how a weekly staff check-in from CalmTeams by CalmCampus could look.",
-      "intro.lead": "Try it in the phone. Four yes/no questions, each one can be skipped, and it takes less than a minute.",
+      "intro.note": "<strong>This is a demo.</strong> It is not an official BubblyDoo app and not a product in use at BubblyDoo. It shows how a weekly staff check-in from CalmTeams by CalmCampus could look. It is a student prototype, and there is no partnership with BubblyDoo.",
+      "intro.lead": "Try it on the phone. Four yes/no questions, each one can be skipped, and it takes less than a minute.",
       "intro.s1": "Start the check-in.",
       "intro.s2": "Answer or skip four questions about this past week.",
       "intro.s3": "See a private overview with places to go if you want to talk to someone.",
@@ -63,6 +64,7 @@
       "privacy.b1": "Your answers are stored only on this device and never sent to BubblyDoo or to us.",
       "privacy.b2": "No account, no analytics, no trackers.",
       "privacy.b3": "You can delete everything at any time.",
+      "privacy.b4": "The app is designed to also read health data, such as sleep and steps, and screen time, only on the phone. That is planned and not in the current version yet.",
       "privacy.backup": "If you back up your iPhone, the backup may include app data, like any other app. CalmCampus never receives a copy.",
       "privacy.weeks": "Your weeks and delete everything",
       "back.start": "Back to start",
@@ -84,11 +86,11 @@
       "ceo.title": "CalmTeams by CalmCampus: for the CEO, prepared for Toine Habets, BubblyDoo",
       "ceo.prepared": "Prepared for Toine Habets, BubblyDoo",
       "ceo.h1": "For the CEO",
-      "ceo.lead": "This is a demo of how a weekly staff check-in from CalmTeams by CalmCampus could look for BubblyDoo's team. No workplace version is in use yet, at BubblyDoo or anywhere else.",
+      "ceo.lead": "This is a demo of how a weekly staff check-in from CalmTeams by CalmCampus could look for BubblyDoo's team. It is not a BubblyDoo product, and there is no partnership with BubblyDoo. No workplace version is in use yet, at BubblyDoo or anywhere else.",
       "ceo.try": "Try the check-in demo",
       "ceo.privacy.h": "Privacy",
       "ceo.privacy": "Answers stay on the phone. You see none of them. No answers, no scores, no usage data.",
-      "ceo.privacy.more": "The check-in takes less than a minute: four yes/no questions about the past week, each one can be skipped. It is not a score and not a diagnosis.",
+      "ceo.privacy.more": "The check-in takes less than a minute: four yes/no questions about the past week, each one can be skipped. It is not a score and not a diagnosis. The app is designed to also read health data, such as sleep and steps, and screen time, only on the phone. That is planned and not in the current version yet.",
       "ceo.get.h": "What BubblyDoo would get",
       "ceo.get1": "A check-in that points staff to support they can already turn to, at work and outside it.",
       "ceo.get2": "A say in whether a staff version gets built, and in how it is worded.",
@@ -113,11 +115,12 @@
       "lang.group": "Taal",
       "prepared": "Voorbereid voor BubblyDoo",
       "disclaimer": "We zijn studenten, geen medische professionals. CalmCampus stelt geen diagnose en behandelt niet. Heb je hulp nodig, dan raden we je sterk aan om met een arts, je arbeidsgeneesheer of een andere hulpdienst te praten. Ben je in crisis, bel dan 112.",
+      "disclaimer.bar": "We zijn studenten, geen medische professionals, en we raden je sterk aan om met een arts, je arbeidsgeneesheer of een hulpdienst te praten als je het moeilijk hebt.",
 
       "title": "CalmTeams by CalmCampus: demo van de wekelijkse check-in, voorbereid voor BubblyDoo",
       "intro.h1": "Een wekelijkse check-in, zoals die eruit kan zien voor het team van BubblyDoo",
-      "intro.note": "<strong>Dit is een demo.</strong> Het is geen officiële app van BubblyDoo en geen product dat bij BubblyDoo in gebruik is. Ze toont hoe een wekelijkse check-in voor medewerkers van CalmTeams by CalmCampus eruit kan zien.",
-      "intro.lead": "Probeer het uit in de telefoon. Vier ja/nee-vragen, die je allemaal kunt overslaan, en het duurt minder dan een minuut.",
+      "intro.note": "<strong>Dit is een demo.</strong> Het is geen officiële app van BubblyDoo en geen product dat bij BubblyDoo in gebruik is. Ze toont hoe een wekelijkse check-in voor medewerkers van CalmTeams by CalmCampus eruit kan zien. Het is een studentenprototype en er is geen samenwerking met BubblyDoo.",
+      "intro.lead": "Probeer het uit op de telefoon. Vier ja/nee-vragen, die je allemaal kunt overslaan, en het duurt minder dan een minuut.",
       "intro.s1": "Start de check-in.",
       "intro.s2": "Beantwoord vier vragen over de afgelopen week, of sla ze over.",
       "intro.s3": "Bekijk een privéoverzicht met plekken waar je terechtkunt als je met iemand wilt praten.",
@@ -162,6 +165,7 @@
       "privacy.b1": "Je antwoorden worden alleen op dit toestel bewaard en nooit naar BubblyDoo of naar ons gestuurd.",
       "privacy.b2": "Geen account, geen analytics, geen trackers.",
       "privacy.b3": "Je kunt op elk moment alles wissen.",
+      "privacy.b4": "De app is ontworpen om ook gezondheidsgegevens, zoals slaap en stappen, en schermtijd te lezen, alleen op de telefoon. Dat is gepland en zit nog niet in de huidige versie.",
       "privacy.backup": "Maak je een back-up van je iPhone, dan kan die back-up app-gegevens bevatten, zoals bij elke andere app. CalmCampus krijgt nooit een kopie.",
       "privacy.weeks": "Je weken en alles wissen",
       "back.start": "Terug naar het begin",
@@ -182,11 +186,11 @@
       "ceo.title": "CalmTeams by CalmCampus: voor de CEO, voorbereid voor Toine Habets, BubblyDoo",
       "ceo.prepared": "Voorbereid voor Toine Habets, BubblyDoo",
       "ceo.h1": "Voor de CEO",
-      "ceo.lead": "Dit is een demo van hoe een wekelijkse check-in voor medewerkers van CalmTeams by CalmCampus eruit kan zien voor het team van BubblyDoo. Er is nog nergens een versie voor de werkplek in gebruik, ook niet bij BubblyDoo.",
+      "ceo.lead": "Dit is een demo van hoe een wekelijkse check-in voor medewerkers van CalmTeams by CalmCampus eruit kan zien voor het team van BubblyDoo. Het is geen product van BubblyDoo en er is geen samenwerking met BubblyDoo. Er is nog nergens een versie voor de werkplek in gebruik, ook niet bij BubblyDoo.",
       "ceo.try": "Probeer de demo van de check-in",
       "ceo.privacy.h": "Privacy",
       "ceo.privacy": "Antwoorden blijven op de telefoon. Jij krijgt er geen enkel te zien. Geen antwoorden, geen scores, geen gebruiksgegevens.",
-      "ceo.privacy.more": "De check-in duurt minder dan een minuut: vier ja/nee-vragen over de afgelopen week, die je allemaal kunt overslaan. Het is geen score en geen diagnose.",
+      "ceo.privacy.more": "De check-in duurt minder dan een minuut: vier ja/nee-vragen over de afgelopen week, die je allemaal kunt overslaan. Het is geen score en geen diagnose. De app is ontworpen om ook gezondheidsgegevens, zoals slaap en stappen, en schermtijd te lezen, alleen op de telefoon. Dat is gepland en zit nog niet in de huidige versie.",
       "ceo.get.h": "Wat BubblyDoo zou krijgen",
       "ceo.get1": "Een check-in die medewerkers de weg wijst naar steun waar ze nu al terechtkunnen, op het werk en daarbuiten.",
       "ceo.get2": "Inspraak in of er een versie voor medewerkers komt, en in hoe die verwoord wordt.",

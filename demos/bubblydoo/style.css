@@ -149,3 +149,20 @@ footer p { margin: .4rem 0; max-width: 44rem; }
 
 @media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
 .view h2[tabindex="-1"]:focus { outline: none; }
+
+/* Disclaimer: always visible, fixed to the bottom of the screen (as in the other demos) */
+body { padding-bottom: 6.5rem; }
+.disclaimer-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  margin: 0;
+  padding: .6rem 1.25rem calc(.6rem + env(safe-area-inset-bottom));
+  font-size: .85rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--text);
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  z-index: 10;
+}
+@media (max-width: 30rem) { body { padding-bottom: 10rem; } }

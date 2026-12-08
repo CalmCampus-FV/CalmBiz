@@ -23,6 +23,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--sage); outline-
 
 .wrap { max-width: 64rem; margin: 0 auto; padding: 2.5rem 1.25rem 2rem; }
 .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+/* Very narrow phones: the language switch drops under the title instead of sticking out. */
+@media (max-width: 360px) { .top { flex-wrap: wrap; } }
 .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); padding: .15rem; flex: none; }
 .lang button { font: inherit; font-size: .85rem; font-weight: 650; letter-spacing: .04em; color: var(--muted); background: none; border: 0; border-radius: 999px; padding: .3rem .75rem; cursor: pointer; }
 .lang button[aria-pressed="true"] { color: #fff; background: var(--sage); }
@@ -158,7 +160,7 @@ footer p { margin: .4rem 0; max-width: 44rem; }
 .lang button[lang] { min-width: 2.6rem; }
 .panel h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
 
-/* Disclaimer: always visible, fixed to the bottom of the screen (as in the Liantis and Xerius demos) */
+/* Disclaimer: always visible, fixed to the bottom of the screen (as in the other demos) */
 body { padding-bottom: 6.5rem; }
 .disclaimer-bar {
   position: fixed;
@@ -175,5 +177,6 @@ body { padding-bottom: 6.5rem; }
 }
 @media (max-width: 30rem) { body { padding-bottom: 10rem; } }
 
-/* Secondary link under the main mail button: plain text link. */
+/* Under the booking button: the email address, then a plain text link. */
+.cta .cta-mail { margin: .6rem 0 0; color: var(--muted); }
 .cta .cta-more { margin: .75rem 0 0; font-size: .95rem; }
