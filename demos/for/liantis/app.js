@@ -79,7 +79,7 @@
 
   // "Jouw week": plain words from the fixed example phone data and the real answers.
   // The example data is always the same, so together it counts as one heavy signal and each "ja" as one more.
-  // Counting the four cards apart would make every week look rough, whatever the visitor answers.
+  // Counting the three cards apart would make every week look rough, whatever the visitor answers.
   function renderNudge() {
     var yes = [];
     var no = 0;
