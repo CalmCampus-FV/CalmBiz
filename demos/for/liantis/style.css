@@ -124,6 +124,7 @@ footer {
 .view .example { margin: 0; padding: .6rem .75rem; border: 1px dashed var(--sage); border-radius: .7rem; font-size: .9rem; font-weight: 600; }
 .view .data-cards { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
 .view .data-cards li { margin: 0; padding: .6rem .7rem; font-size: .9rem; }
+.view .data-cards li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .data-cards strong { display: block; color: var(--sage); }
 #week-talk { font-weight: 600; margin-bottom: .2rem; }
 

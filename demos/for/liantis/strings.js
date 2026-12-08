@@ -17,7 +17,7 @@
     "q2.week": "moeite had om je werk te plannen",
     "q3.week": "moeilijk aan je werk begon",
     "q4.week": "collega's of afspraken meer uit de weg ging",
-    "week.phone": "Je sliep minder dan je gewoonlijk doet, bewoog weinig, zat 's avonds lang op je scherm en kwam weinig op andere plekken dan thuis en werk.",
+    "week.phone": "Je sliep minder dan je gewoonlijk doet, bewoog weinig en zat 's avonds lang op je scherm.",
     "week.yes": "Je gaf ook aan dat je {list}.",
     "week.allno": "Zelf antwoordde je nee op alle vier de vragen.",
     "week.no": "Zelf antwoordde je nee op de vragen die je invulde.",
