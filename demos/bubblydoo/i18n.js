@@ -83,8 +83,8 @@
       "footer.made": "CalmTeams by CalmCampus is made by Florian Braùn and Hélène David, founders. Contact: " + MAIL + ". More at " + SITE + ".",
 
       // CEO page
-      "ceo.title": "CalmTeams by CalmCampus: for the CEO, prepared for Toine Habets, BubblyDoo",
-      "ceo.prepared": "Prepared for Toine Habets, BubblyDoo",
+      "ceo.title": "CalmTeams by CalmCampus: prepared for BubblyDoo's CEO",
+      "ceo.prepared": "Prepared for BubblyDoo's CEO",
       "ceo.h1": "For the CEO",
       "ceo.lead": "This is a demo of how a weekly staff check-in from CalmTeams by CalmCampus could look for BubblyDoo's team. It is not a BubblyDoo product, and there is no partnership with BubblyDoo. No workplace version is in use yet, at BubblyDoo or anywhere else.",
       "ceo.try": "Try the check-in demo",
@@ -94,7 +94,7 @@
       "ceo.get.h": "What BubblyDoo would get",
       "ceo.get1": "A check-in that points staff to support they can already turn to, at work and outside it.",
       "ceo.get2": "A say in whether a staff version gets built, and in how it is worded.",
-      "ceo.get3": "In a free test: optional questionnaire feedback from staff who choose to answer, collected separately from the app.",
+      "ceo.get3": "If there were a free trial: optional questionnaire feedback from staff who choose to answer, collected separately from the app.",
       "ceo.not.h": "What BubblyDoo would not get",
       "ceo.not1": "Any answers, scores or usage data about people or teams.",
       "ceo.not2": "A dashboard.",
@@ -105,8 +105,8 @@
       "ceo.setup3": "Nobody is asked whether they did, or how it went.",
       "ceo.setup4": "We test the wording with a few staff first.",
       "ceo.setup.support": "Because BubblyDoo has no dedicated support team yet, the check-in points to your GP, your occupational health service and Tele-Onthaal. You can change this list any time.",
-      "ceo.test.h": "A free test",
-      "ceo.test": "Voluntary, unpaid and small. Today the app is iPhone only and not yet on the App Store.",
+      "ceo.test.h": "A possible next step",
+      "ceo.test": "If it seems useful, we could talk about a free trial. It would be voluntary, unpaid and small. Today the app is iPhone only and not yet on the App Store.",
       "ceo.contact.h": "Contact",
       "ceo.contact": "Florian Braùn and Hélène David, founders of CalmCampus. Write to us at " + MAIL + ", or read more at " + SITE + "."
     },
@@ -183,8 +183,8 @@
       "delete.done": "Alles is gewist van deze telefoon.",
       "footer.made": "CalmTeams by CalmCampus wordt gemaakt door Florian Braùn en Hélène David, de oprichters. Contact: " + MAIL + ". Meer op " + SITE + ".",
 
-      "ceo.title": "CalmTeams by CalmCampus: voor de CEO, voorbereid voor Toine Habets, BubblyDoo",
-      "ceo.prepared": "Voorbereid voor Toine Habets, BubblyDoo",
+      "ceo.title": "CalmTeams by CalmCampus: voorbereid voor de CEO van BubblyDoo",
+      "ceo.prepared": "Voorbereid voor de CEO van BubblyDoo",
       "ceo.h1": "Voor de CEO",
       "ceo.lead": "Dit is een demo van hoe een wekelijkse check-in voor medewerkers van CalmTeams by CalmCampus eruit kan zien voor het team van BubblyDoo. Het is geen product van BubblyDoo en er is geen samenwerking met BubblyDoo. Er is nog nergens een versie voor de werkplek in gebruik, ook niet bij BubblyDoo.",
       "ceo.try": "Probeer de demo van de check-in",
@@ -194,7 +194,7 @@
       "ceo.get.h": "Wat BubblyDoo zou krijgen",
       "ceo.get1": "Een check-in die medewerkers de weg wijst naar steun waar ze nu al terechtkunnen, op het werk en daarbuiten.",
       "ceo.get2": "Inspraak in of er een versie voor medewerkers komt, en in hoe die verwoord wordt.",
-      "ceo.get3": "In een gratis test: optionele feedback via een vragenlijst, van medewerkers die zelf kiezen om te antwoorden, apart van de app verzameld.",
+      "ceo.get3": "Als er een gratis proefperiode zou komen: optionele feedback via een vragenlijst, van medewerkers die zelf kiezen om te antwoorden, apart van de app verzameld.",
       "ceo.not.h": "Wat BubblyDoo niet zou krijgen",
       "ceo.not1": "Antwoorden, scores of gebruiksgegevens over mensen of teams.",
       "ceo.not2": "Een dashboard.",
@@ -205,8 +205,8 @@
       "ceo.setup3": "Niemand wordt gevraagd of ze dat gedaan hebben, of hoe het ging.",
       "ceo.setup4": "We testen de verwoording eerst met een paar medewerkers.",
       "ceo.setup.support": "Omdat BubblyDoo nog geen eigen supportteam heeft, verwijst de check-in naar de huisarts, de externe dienst voor preventie en bescherming op het werk en Tele-Onthaal. Je kunt die lijst op elk moment aanpassen.",
-      "ceo.test.h": "Een gratis test",
-      "ceo.test": "Vrijwillig, onbetaald en kleinschalig. Vandaag is de app er alleen voor iPhone, en nog niet in de App Store.",
+      "ceo.test.h": "Een mogelijke volgende stap",
+      "ceo.test": "Als het nuttig lijkt, kunnen we het hebben over een gratis proefperiode. Die zou vrijwillig, onbetaald en kleinschalig zijn. Vandaag is de app er alleen voor iPhone, en nog niet in de App Store.",
       "ceo.contact.h": "Contact",
       "ceo.contact": "Florian Braùn en Hélène David, de oprichters van CalmCampus. Mail ons op " + MAIL + ", of lees meer op " + SITE + "."
     }
