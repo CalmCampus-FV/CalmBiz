@@ -106,7 +106,8 @@
       "ceo.setup4": "We test the wording with a few staff first.",
       "ceo.setup.support": "Because BubblyDoo has no dedicated support team yet, the check-in points to your GP, your occupational health service and Tele-Onthaal. You can change this list any time.",
       "ceo.test.h": "A possible next step",
-      "ceo.test": "If it seems useful, we could talk about a free trial. It would be voluntary, unpaid and small. Today the app is iPhone only and not yet on the App Store.",
+      "ceo.test": "If it seems useful, we could talk about a free trial.",
+      "ceo.status": "Today the app is iPhone only and not yet on the App Store.",
       "ceo.contact.h": "Contact",
       "ceo.contact": "Florian Braùn and Hélène David, founders of CalmCampus. Write to us at " + MAIL + ", or read more at " + SITE + "."
     },
@@ -206,7 +207,8 @@
       "ceo.setup4": "We testen de verwoording eerst met een paar medewerkers.",
       "ceo.setup.support": "Omdat BubblyDoo nog geen eigen supportteam heeft, verwijst de check-in naar de huisarts, de externe dienst voor preventie en bescherming op het werk en Tele-Onthaal. Je kunt die lijst op elk moment aanpassen.",
       "ceo.test.h": "Een mogelijke volgende stap",
-      "ceo.test": "Als het nuttig lijkt, kunnen we het hebben over een gratis proefperiode. Die zou vrijwillig, onbetaald en kleinschalig zijn. Vandaag is de app er alleen voor iPhone, en nog niet in de App Store.",
+      "ceo.test": "Als het nuttig lijkt, kunnen we het hebben over een gratis proefperiode.",
+      "ceo.status": "Vandaag is de app er alleen voor iPhone, en nog niet in de App Store.",
       "ceo.contact.h": "Contact",
       "ceo.contact": "Florian Braùn en Hélène David, de oprichters van CalmCampus. Mail ons op " + MAIL + ", of lees meer op " + SITE + "."
     }
