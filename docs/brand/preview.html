@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CalmTeams brand files: preview (not deployed)</title>
+  <style>
+    body { margin: 0; padding: 24px; font: 14px/1.4 system-ui, sans-serif; color: #201e1d; background: #f9f4ed; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    h2 { font-size: 15px; margin: 28px 0 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+    figure { margin: 0; padding: 20px; border-radius: 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+    figcaption { font-size: 12px; opacity: .8; }
+    .cream { background: #f5ead8; } .white { background: #fff; border: 1px solid #e6dccb; }
+    .ink { background: #201e1d; color: #f5ead8; } .sage { background: #7a8a5e; color: #f5ead8; }
+    .lockup { height: 64px; width: auto; }
+    .stacked { height: 160px; width: auto; }
+    .mark { height: 120px; width: auto; }
+    .row { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; }
+    .px { image-rendering: pixelated; }
+    .sheet { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+    .sheet img { max-width: 100%; }
+    .missing { padding: 12px 16px; border: 1px dashed #c67139; border-radius: 8px; background: #fff; }
+  </style>
+</head>
+<body>
+  <h1>CalmTeams by CalmCampus: brand files</h1>
+  <p>Built by docs/brand/build_calmteams_assets.py into demos/assets/calmteams/. Not deployed, not linked.</p>
+
+  <h2>Brand sheet next to the build</h2>
+  <div class="sheet">
+    <img id="sheet" src="calmteams-5f.png" alt="Brand sheet 5f Moving forward" width="600">
+    <p class="missing" id="no-sheet" hidden>docs/brand/calmteams-5f.png is not in the repo yet. Add it and reload to compare.</p>
+    <figure class="cream" style="width:600px">
+      <img class="mark" src="../../demos/assets/calmteams/calmteams-mark.svg" alt="" style="height:240px">
+      <img class="lockup" src="../../demos/assets/calmteams/calmteams-horizontal.svg" alt="" style="height:96px">
+    </figure>
+  </div>
+
+  <h2>Lockups</h2>
+  <div class="grid">
+    <figure class="cream"><img class="lockup" src="../../demos/assets/calmteams/calmteams-horizontal.svg" alt=""><figcaption>horizontal on cream #f5ead8</figcaption></figure>
+    <figure class="white"><img class="lockup" src="../../demos/assets/calmteams/calmteams-horizontal.svg" alt=""><figcaption>horizontal on white</figcaption></figure>
+    <figure class="ink"><img class="lockup" src="../../demos/assets/calmteams/calmteams-horizontal-dark.svg" alt=""><figcaption>horizontal-dark on ink #201e1d</figcaption></figure>
+    <figure class="sage"><img class="lockup" src="../../demos/assets/calmteams/calmteams-horizontal-sage-mono.svg" alt=""><figcaption>horizontal-sage-mono on sage #7a8a5e</figcaption></figure>
+    <figure class="cream"><img class="stacked" src="../../demos/assets/calmteams/calmteams-stacked.svg" alt=""><figcaption>stacked on cream</figcaption></figure>
+    <figure class="white"><img class="stacked" src="../../demos/assets/calmteams/calmteams-stacked.svg" alt=""><figcaption>stacked on white</figcaption></figure>
+  </div>
+
+  <h2>Marks and icons</h2>
+  <div class="grid">
+    <figure class="cream"><img class="mark" src="../../demos/assets/calmteams/calmteams-mark.svg" alt=""><figcaption>mark</figcaption></figure>
+    <figure class="white"><img class="mark" src="../../demos/assets/calmteams/calmteams-mark-outline-black.svg" alt=""><figcaption>mark-outline-black</figcaption></figure>
+    <figure class="cream"><img class="mark" src="../../demos/assets/calmteams/calmteams-icon.svg" alt=""><figcaption>icon (512)</figcaption></figure>
+    <figure class="cream"><img class="mark" src="../../demos/assets/calmteams/calmteams-icon-small.svg" alt=""><figcaption>icon-small (for 16 to 48 px)</figcaption></figure>
+  </div>
+
+  <h2>Rasters at 1x, and 16 / 32 / 48 magnified 8 times</h2>
+  <div class="row cream" style="padding:20px;border-radius:10px">
+    <img src="../../demos/assets/calmteams/calmteams-favicon-32.png" alt="">
+    <img src="../../demos/assets/calmteams/calmteams-favicon-48.png" alt="">
+    <img src="../../demos/assets/calmteams/calmteams-app-icon-180.png" alt="">
+    <img src="../../demos/assets/calmteams/calmteams-favicon-192.png" alt="">
+    <img src="../../demos/assets/calmteams/calmteams-favicon-512.png" alt="" width="256">
+  </div>
+  <div class="row white" style="padding:20px;border-radius:10px;margin-top:12px">
+    <img class="px" src="../../demos/assets/calmteams/calmteams-favicon.ico" alt="" width="128" height="128">
+    <img class="px" src="../../demos/assets/calmteams/calmteams-favicon-32.png" alt="" width="256" height="256">
+    <img class="px" src="../../demos/assets/calmteams/calmteams-favicon-48.png" alt="" width="384" height="384">
+  </div>
+
+  <h2>Share image (1200 by 630)</h2>
+  <img src="../../demos/assets/calmteams/calmteams-og.png" alt="" width="600">
+
+  <script>
+    document.getElementById("sheet").addEventListener("error", function () {
+      this.hidden = true;
+      document.getElementById("no-sheet").hidden = false;
+    });
+  </script>
+</body>
+</html>

@@ -183,3 +183,6 @@ footer {
 .view .data-cards li:last-child { grid-column: 1 / -1; }
 .data-cards strong { display: block; color: var(--sage); }
 #week-talk { font-weight: 600; }
+
+/* CalmTeams logo at the end of the page content: the footer here is the sticky disclaimer bar, so the logo sits above it. */
+main > .ct-foot { margin-top: 2.5rem; }

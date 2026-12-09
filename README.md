@@ -12,6 +12,8 @@ Company demos and prototypes for **CalmCampus**, a weekly wellbeing check-in tha
 | Path | What it is |
 |---|---|
 | [`demos/`](demos/) | One folder per company demo (`bubblydoo/`, and `for/liantis/`, `for/securex/`, `for/xerius/`), the general demo (`demo/`, live at [biz.calmcampus.app/demo/](https://biz.calmcampus.app/demo/), no company name), plus the root landing page published on Vercel |
+| [`demos/assets/calmteams/`](demos/assets/calmteams/) | The CalmTeams logo, icons and share image, shared by all demos |
+| [`docs/brand/`](docs/brand/) | The brand sheet, the generator for the brand files and a preview page (not deployed) |
 | [`scripts/check-demos.py`](scripts/check-demos.py) | The check CI runs on every demo |
 
 Rules for demos and wording are in [AGENTS.md](AGENTS.md).

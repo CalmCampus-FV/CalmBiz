@@ -1,0 +1,6 @@
+/* CalmTeams by CalmCampus: the shared logo sizes for every demo. Logo only: the pages keep their own look.
+   Sized by width with height auto, so a narrow column shrinks the logo without stretching it. */
+.ct-lockup { display: block; width: 208px; height: auto; max-width: 100%; margin: 0 0 .75rem; }
+@media (max-width: 480px) { .ct-lockup { width: 180px; } }
+.ct-lockup-phone { display: block; width: 132px; height: auto; max-width: 100%; }
+.ct-foot { display: block; width: 151px; height: auto; max-width: 100%; margin: 0 0 .5rem; }
