@@ -1,58 +1,72 @@
 #!/usr/bin/env python3
-"""Builds the CalmTeams brand files ("5f Moving forward") into demos/assets/calmteams/.
+"""Builds the CalmTeams by CalmCampus brand assets ("5f Moving forward") into demos/assets/calmteams/.
 
-Not part of CI and not deployed. Run it by hand when the mark changes:
+This is CalmWeb's docs/brand/build_calmteams_assets.py (CalmCampus-FV/CalmWeb), with only the paths changed
+so it runs here: keep the two copies in step, so the files stay byte for byte the same in both repos.
 
+Not part of CI and not deployed. Run it again after changing a number below; the output is deterministic.
+
+Needs, in a throwaway venv outside the repo:
     python3 -m venv /tmp/ct-venv
     /tmp/ct-venv/bin/pip install fonttools brotli pillow uharfbuzz
-    /tmp/ct-venv/bin/python docs/brand/build_calmteams_assets.py \
-        --fonts /path/to/fonts --playwright /path/to/node_modules/playwright
+and, for the PNG and ICO files, Node with Playwright and its Chromium installed outside this repo
+(mkdir /tmp/ct-pw && cd /tmp/ct-pw && npm i playwright && npx playwright install chromium).
 
---fonts is a folder with caprasimo-latin.woff2 and figtree-latin.woff2 (CalmWeb's public/assets/fonts/).
-The fonts are only read at build time: the SVGs hold outlined paths and never load a font.
---playwright is a Node install of Playwright with Chromium (npm i playwright && npx playwright install chromium),
-used to turn the SVGs into PNGs. Leave out --playwright to write the SVGs only.
+    CT_FONTS=/path/to/CalmWeb/public/assets/fonts CT_PLAYWRIGHT=/tmp/ct-pw/package.json \
+        /tmp/ct-venv/bin/python docs/brand/build_calmteams_assets.py
 
-The output is deterministic: the same fonts, numbers and Chromium give the same files.
-Reference: docs/brand/calmteams-5f.png (the brand sheet), compared in docs/brand/preview.html.
+CT_FONTS is a folder with caprasimo-latin.woff2 and figtree-latin.woff2 (only read at build time, never
+committed here). CT_PLAYWRIGHT is a package.json next to a node_modules that holds playwright.
+
+The text is outlined from the site's own fonts (Caprasimo for "CalmTeams", Figtree at weight 500 for
+"by CalmCampus"), shaped with HarfBuzz so the fonts' kerning applies. The SVGs hold only paths and circles:
+no fonts, styles, scripts or metadata.
 """
-import argparse, io, json, pathlib, subprocess, sys, tempfile
+import base64, io, json, math, os, pathlib, subprocess, tempfile
 
+import uharfbuzz as hb
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
-import uharfbuzz as hb
+from PIL import Image
 
-# CalmCampus brand tokens (CalmWeb src/styles/tokens.css).
-SAGE_300 = "#ccdbb2"     # outer ring, pale sage
-SAGE = "#7a8a5e"         # inner ring, dark sage; background of the mono variant
-TERRACOTTA = "#c67139"   # the dot
-INK = "#201e1d"          # wordmark on light, icon background
-CREAM = "#f5ead8"        # wordmark on dark, mono colour
-NEUTRAL_800 = "#474238"  # byline on light
-NEUTRAL_300 = "#dcd3c4"  # byline on dark
-
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+FONTS = pathlib.Path(os.environ["CT_FONTS"])
+OUT = ROOT / "demos/assets/calmteams"
+PLAYWRIGHT = os.environ.get("CT_PLAYWRIGHT", str(ROOT / "package.json"))
 TITLE = "CalmTeams by CalmCampus"
 
-# Mark geometry, in a 100 by 100 box. The two ring centre lines touch at (90, 50): 50 + 40 = 68 + 22.
-OUTER = dict(cx=50, cy=50, r=40, w=8)
-INNER = dict(cx=68, cy=50, r=22, w=6)
-DOT = dict(cx=80, cy=50, r=7)   # right edge 87 = inner ring's inner edge (68 + 22 - 3)
-assert OUTER["cx"] + OUTER["r"] == INNER["cx"] + INNER["r"]
-assert DOT["cx"] + DOT["r"] == INNER["cx"] + INNER["r"] - INNER["w"] / 2
-MARK_MIN, MARK_MAX = 6, 94      # visible extent of the colour mark on both axes
+# Colours: the CalmCampus tokens (src/styles/tokens.css).
+CREAM, CREAM_100, INK = "#f5ead8", "#f9f4ed", "#201e1d"
+SAGE, SAGE_300, SAGE_700, TERRACOTTA = "#7a8a5e", "#ccdbb2", "#56633f", "#c67139"
+NEUTRAL_300, NEUTRAL_800 = "#dcd3c4", "#474238"
 
-# Lockup proportions.
-WORD_SIZE = 64                  # Caprasimo size for "CalmTeams", in SVG units
-MARK_TO_CAP = 2.2               # visible mark height / wordmark cap height
-BYLINE_X_RATIO = 0.35           # byline x-height / wordmark x-height
+# The mark, in a 100 by 100 box, measured from the brand sheet (docs/brand/calmteams-5f.png).
+# Both rings reach x = 94 on the right, so they share the tangent there: 50 + 41 + 3 = 64 + 27 + 3.
+# The inner ring's outer radius (30) is about two thirds of the outer ring's (44).
+# The dot (diameter 28, about a third of the outer ring) sits over the inner ring: its right edge
+# is on the ring's centre line, 77 + 14 = 64 + 27.
+GEOMETRY = dict(outer=(50, 41, 6), inner=(64, 27, 6), dot=(77, 14))
+MARK_TOP, MARK_BOTTOM = 6, 94  # visible extent (outer ring's outer edge)
+
+# Lockup proportions, in units where the wordmark is set at 100, measured from the sheet.
+WORD_SIZE = 100
+MARK_TO_CAP = 1.73  # horizontal: mark height / wordmark cap height
+BYLINE_X_TO_WORD_X = 0.33  # byline x-height / wordmark x-height
+BYLINE_GAP = 0.32  # horizontal: wordmark baseline to byline cap top, in wordmark cap heights
+TEXT_GAP = 0.28  # horizontal: mark to text, in mark heights
+BLOCK_DROP = 0.05  # horizontal: the text block sits this much (in mark heights) below the mark's centre
+STACK_MARK_TO_CAP = 2.13  # stacked: mark height / wordmark cap height
+STACK_GAP = 0.50  # stacked: mark to wordmark cap top, in mark heights
+STACK_BYLINE_GAP = 0.40  # stacked: wordmark baseline to byline cap top, in wordmark cap heights
+WORD_TRACKING = 0.025  # letter spacing of "CalmTeams", in em (as on the sheet)
+BYLINE_TRACKING = 0.04  # letter spacing of "by CalmCampus", in em (as on the sheet)
 PAD = 4
 
 
-def n(v):
-    """Number for SVG output: at most 2 decimals, no trailing zeros."""
+def fmt(v):
     s = f"{v:.2f}".rstrip("0").rstrip(".")
     return "0" if s in ("-0", "") else s
 
@@ -60,236 +74,244 @@ def n(v):
 class Face:
     def __init__(self, path, wght=None):
         font = TTFont(path)
-        if wght is not None and "fvar" in font:
+        if wght is not None:
             font = instancer.instantiateVariableFont(font, {"wght": wght})
-        font.flavor = None
         buf = io.BytesIO()
+        font.flavor = None
         font.save(buf)
         self.font = TTFont(io.BytesIO(buf.getvalue()))
-        self.hb_font = hb.Font(hb.Face(hb.Blob(buf.getvalue())))
+        self.hb = hb.Font(hb.Face(buf.getvalue()))
         self.upm = self.font["head"].unitsPerEm
-        os2 = self.font["OS/2"]
-        self.cap = os2.sCapHeight / self.upm
-        self.xh = os2.sxHeight / self.upm
+        self.cap = self.font["OS/2"].sCapHeight / self.upm
+        self.xh = self.font["OS/2"].sxHeight / self.upm
         self.glyphs = self.font.getGlyphSet()
         self.order = self.font.getGlyphOrder()
 
-    def run(self, text, size, x, baseline):
-        """Outline `text` (kerned by HarfBuzz) at `size`, pen at (x, baseline). Returns (d, bounds)."""
+    def text(self, s, size, x, baseline, tracking=0.0):
+        """Outlined text with its left ink edge at x: (path data, ink bounds). Tracking is in em."""
         buf = hb.Buffer()
-        buf.add_str(text)
+        buf.add_str(s)
         buf.guess_segment_properties()
-        hb.shape(self.hb_font, buf, {"kern": True, "liga": False})
-        s = size / self.upm
-        pen = SVGPathPen(self.glyphs, ntos=n)
-        bpen = BoundsPen(self.glyphs)
-        pos = 0
-        for info, p in zip(buf.glyph_infos, buf.glyph_positions):
-            name = self.order[info.codepoint]
-            t = (s, 0, 0, -s, x + (pos + p.x_offset) * s, baseline - p.y_offset * s)
-            self.glyphs[name].draw(TransformPen(pen, t))
-            self.glyphs[name].draw(TransformPen(bpen, t))
-            pos += p.x_advance
-        return pen.getCommands(), bpen.bounds, pos * s
+        hb.shape(self.hb, buf, {"kern": True, "liga": True})
+        k = size / self.upm
+        placed, pen_x = [], 0
+        for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
+            placed.append((self.order[info.codepoint], pen_x + pos.x_offset, pos.y_offset))
+            pen_x += pos.x_advance + tracking * self.upm
+        bounds = BoundsPen(self.glyphs)
+        for name, gx, gy in placed:
+            self.glyphs[name].draw(TransformPen(bounds, (1, 0, 0, 1, gx, gy)))
+        xmin, ymin, xmax, ymax = bounds.bounds
+        dx = x - xmin * k
+        svg = SVGPathPen(self.glyphs, ntos=fmt)
+        for name, gx, gy in placed:
+            self.glyphs[name].draw(TransformPen(svg, (k, 0, 0, -k, dx + gx * k, baseline - gy * k)))
+        ink = (x, baseline - ymax * k, dx + xmax * k, baseline - ymin * k)
+        return svg.getCommands(), ink
 
 
-def circle(cx, cy, r, fill=None, stroke=None, width=None):
-    a = f'<circle cx="{n(cx)}" cy="{n(cy)}" r="{n(r)}"'
-    if stroke:
-        a += f' fill="none" stroke="{stroke}" stroke-width="{n(width)}"'
-    else:
-        a += f' fill="{fill}"'
-    return a + "/>"
+CAPRASIMO = Face(FONTS / "caprasimo-latin.woff2")
+FIGTREE = Face(FONTS / "figtree-latin.woff2", wght=500)
 
 
-def mark(x, y, scale, outer=SAGE_300, inner=SAGE, dot=TERRACOTTA, dot_ring=None,
-         ow=None, iw=None, dr=None, dot_cx=None):
-    """The mark with its 100-unit box placed at (x, y) and scaled. dot_ring draws the dot as an outline."""
-    ow = OUTER["w"] if ow is None else ow
-    iw = INNER["w"] if iw is None else iw
-    dr = DOT["r"] if dr is None else dr
-    dcx = DOT["cx"] if dot_cx is None else dot_cx
-    X = lambda v: x + v * scale
-    Y = lambda v: y + v * scale
-    out = [circle(X(OUTER["cx"]), Y(OUTER["cy"]), OUTER["r"] * scale, stroke=outer, width=ow * scale),
-           circle(X(INNER["cx"]), Y(INNER["cy"]), INNER["r"] * scale, stroke=inner, width=iw * scale)]
-    if dot_ring:
-        out.append(circle(X(dcx), Y(DOT["cy"]), (dr - dot_ring / 2) * scale, stroke=dot, width=dot_ring * scale))
-    else:
-        out.append(circle(X(dcx), Y(DOT["cy"]), dr * scale, fill=dot))
-    return out
+def mark(x, y, scale, outer, inner, dot, geometry=GEOMETRY):
+    """The mark's 100 by 100 box placed at (x, y) and scaled. Colours: outer ring, inner ring, dot."""
+    (ocx, orr, ow), (icx, ir, iw), (dcx, dr) = geometry["outer"], geometry["inner"], geometry["dot"]
+    parts = [
+        f'<circle cx="{fmt(ocx)}" cy="50" r="{fmt(orr)}" fill="none" stroke="{outer}" stroke-width="{fmt(ow)}"/>',
+        f'<circle cx="{fmt(icx)}" cy="50" r="{fmt(ir)}" fill="none" stroke="{inner}" stroke-width="{fmt(iw)}"/>',
+        f'<circle cx="{fmt(dcx)}" cy="50" r="{fmt(dr)}" fill="{dot}"/>',
+    ]
+    if (x, y, scale) == (0, 0, 1):
+        return "\n  ".join(parts)
+    inner_svg = "\n    ".join(parts)
+    return f'<g transform="translate({fmt(x)} {fmt(y)}) scale({fmt(scale)})">\n    {inner_svg}\n  </g>'
 
 
-def svg(w, h, body):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 {n(w)} {n(h)}" '
-            f'width="{n(w)}" height="{n(h)}"><title>{TITLE}</title>' + "".join(body) + "</svg>\n")
+def svg_doc(vb, body, w=None, h=None):
+    x, y, vw, vh = vb
+    w, h = w or vw, h or vh
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{fmt(x)} {fmt(y)} {fmt(vw)} {fmt(vh)}" '
+        f'width="{fmt(w)}" height="{fmt(h)}" role="img">\n  <title>{TITLE}</title>\n  {body}\n</svg>\n'
+    )
 
 
-def lockup(word, by, stacked=False, word_fill=INK, by_fill=NEUTRAL_800, mark_kw=None):
-    """Horizontal or stacked lockup, tight viewBox with PAD all round."""
-    mark_kw = mark_kw or {}
-    cap = word.cap * WORD_SIZE
-    by_size = BYLINE_X_RATIO * word.xh * WORD_SIZE / by.xh
-    mark_vis = MARK_TO_CAP * cap                       # visible height of the mark
-    scale = mark_vis / (MARK_MAX - MARK_MIN)
-    gap_lines = 0.42 * cap                             # wordmark baseline to byline cap top
-    # Lay out text with its pen at x = 0, wordmark baseline at y = 0, then place it.
-    d_word, wb, w_adv = word.run("CalmTeams", WORD_SIZE, 0, 0)
-    by_base = gap_lines + by.cap * by_size
-    d_by, bb, b_adv = by.run("by CalmCampus", by_size, 0, by_base)
-    if not stacked:
-        text_top, text_bot = -cap, by_base             # cap top to byline baseline, centred on the mark
-        text_h = text_bot - text_top
-        mx0 = PAD - MARK_MIN * scale                   # mark box origin so the visible left edge sits at PAD
-        mark_cy = PAD + mark_vis / 2
-        my0 = mark_cy - 50 * scale
-        tx = PAD + mark_vis + 0.30 * mark_vis - wb[0]  # gap of 0.3 mark heights, then the ink of the C
-        ty = mark_cy - text_h / 2 - text_top
-        by_ink0 = bb[0]                                # byline ink left with the pen at 0
-        d_word, wb, _ = word.run("CalmTeams", WORD_SIZE, tx, ty)
-        # The byline's ink starts where the wordmark's ink starts.
-        d_by, bb, _ = by.run("by CalmCampus", by_size, wb[0] - by_ink0, ty + by_base)
-        right = max(wb[2], bb[2]) + PAD
-        bottom = max(PAD + mark_vis, bb[3], wb[3]) + PAD
-        body = mark(mx0, my0, scale, **mark_kw)
-    else:
-        mark_vis = 1.5 * mark_vis
-        scale = mark_vis / (MARK_MAX - MARK_MIN)
-        word_w = wb[2] - wb[0]
-        by_w = bb[2] - bb[0]
-        width = max(word_w, by_w, mark_vis) + 2 * PAD
-        cx = width / 2
-        mx0 = cx - 50 * scale
-        my0 = PAD - MARK_MIN * scale
-        ty = PAD + mark_vis + 0.45 * cap + cap
-        d_word, wb, _ = word.run("CalmTeams", WORD_SIZE, cx - (wb[0] + word_w / 2), ty)
-        d_by, bb, _ = by.run("by CalmCampus", by_size, cx - (bb[0] + by_w / 2), ty + by_base)
-        right = width
-        bottom = max(bb[3], wb[3]) + PAD
-        body = mark(mx0, my0, scale, **mark_kw)
-    body.append(f'<path fill="{word_fill}" d="{d_word}"/>')
-    body.append(f'<path fill="{by_fill}" d="{d_by}"/>')
-    return right, bottom, body
+# Sizes derived from the proportions.
+CAP = CAPRASIMO.cap * WORD_SIZE
+BYLINE_SIZE = BYLINE_X_TO_WORD_X * CAPRASIMO.xh * WORD_SIZE / FIGTREE.xh
+BYLINE_CAP = FIGTREE.cap * BYLINE_SIZE
 
 
-def build(fonts, out):
-    word = Face(fonts / "caprasimo-latin.woff2")
-    by = Face(fonts / "figtree-latin.woff2", wght=500)
-    files = {}
-
-    files["calmteams-mark.svg"] = svg(100, 100, mark(0, 0, 1))
-
-    w, h, body = lockup(word, by)
-    files["calmteams-horizontal.svg"] = svg(w, h, body)
-    w, h, body = lockup(word, by, word_fill=CREAM, by_fill=NEUTRAL_300)
-    files["calmteams-horizontal-dark.svg"] = svg(w, h, body)
-    w, h, body = lockup(word, by, word_fill=CREAM, by_fill=CREAM,
-                        mark_kw=dict(outer=CREAM, inner=CREAM, dot=CREAM, dot_ring=2.5))
-    files["calmteams-horizontal-sage-mono.svg"] = svg(w, h, body)
-    w, h, body = lockup(word, by, stacked=True)
-    files["calmteams-stacked.svg"] = svg(w, h, body)
-
-    # One colour outline: thinner strokes, the dot as a ring touching the inner ring's inner edge.
-    files["calmteams-mark-outline-black.svg"] = svg(100, 100, mark(
-        0, 0, 1, outer=INK, inner=INK, dot=INK, dot_ring=2.5, ow=5, iw=4, dot_cx=90 - 2 - 7))
-
-    def icon(side, rx, mark_kw, full_bleed=False, share=0.62):
-        # The visible mark takes `share` of the icon's width, centred.
-        scale = share * side / (MARK_MAX - MARK_MIN)
-        o = side / 2 - 50 * scale
-        bg = (f'<rect width="{n(side)}" height="{n(side)}" fill="{INK}"/>' if full_bleed else
-              f'<rect width="{n(side)}" height="{n(side)}" rx="{n(rx)}" fill="{INK}"/>')
-        return svg(side, side, [bg] + mark(o, o, scale, inner=CREAM, **mark_kw))
-
-    files["calmteams-icon.svg"] = icon(512, 0.224 * 512, {})
-    # Small sizes: heavier strokes and a bigger dot so nothing fills in at 16 and 32 px.
-    # At 16 px the 62 percent mark left a one pixel outer ring, so the small icon also draws the mark larger.
-    small = dict(ow=12, iw=10, dr=9, dot_cx=90 - 5 - 9)
-    files["calmteams-icon-small.svg"] = icon(512, 0.224 * 512, small, share=0.70)
-
-    out.mkdir(parents=True, exist_ok=True)
-    for name, text in files.items():
-        (out / name).write_text(text, encoding="utf-8")
-
-    # Build-only sources for rasters (not written to the output folder).
-    raster_src = {
-        "app-icon": icon(512, 0, {}, full_bleed=True),
-        "og": og_svg(word, by),
-    }
-    return files, raster_src
+def place_mark(x_left, y_top, height):
+    """Translate and scale for the mark so its visible extent starts at (x_left, y_top)."""
+    scale = height / (MARK_BOTTOM - MARK_TOP)
+    return x_left - MARK_TOP * scale, y_top - MARK_TOP * scale, scale
 
 
-def og_svg(word, by):
-    w, h, body = lockup(word, by)
-    scale = 720 / w
-    ox, oy = 96 - PAD * scale, 315 - h * scale / 2
-    inner = "".join(body)
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">'
-            f'<rect width="1200" height="630" fill="{CREAM}"/>'
-            f'<circle cx="1190" cy="-10" r="360" fill="{SAGE_300}"/>'
-            f'<circle cx="955" cy="605" r="95" fill="{TERRACOTTA}"/>'
-            f'<g transform="translate({n(ox)} {n(oy)}) scale({scale:.5f})">{inner}</g></svg>')
+def outer_bounds(*boxes):
+    x0 = min(b[0] for b in boxes) - PAD
+    y0 = min(b[1] for b in boxes) - PAD
+    x1 = max(b[2] for b in boxes) + PAD
+    y1 = max(b[3] for b in boxes) + PAD
+    # Whole units, so the logo sits on the pixel grid at common sizes.
+    x0, y0, x1, y1 = math.floor(x0), math.floor(y0), math.ceil(x1), math.ceil(y1)
+    return (x0, y0, x1 - x0, y1 - y0)
 
 
-RENDER_JS = r"""
-const { chromium } = require(process.argv[2]);
-const jobs = JSON.parse(require('fs').readFileSync(process.argv[3], 'utf8'));
-(async () => {
-  const browser = await chromium.launch();
-  const page = await browser.newPage({ deviceScaleFactor: 1 });
-  for (const j of jobs) {
-    await page.setViewportSize({ width: j.size[0], height: j.size[1] });
-    const src = 'data:image/svg+xml;base64,' + Buffer.from(j.svg).toString('base64');
-    await page.setContent(`<html><body style="margin:0;background:transparent"><img src="${src}" width="${j.size[0]}" height="${j.size[1]}" style="display:block"></body></html>`);
-    await page.waitForFunction(() => document.images[0].complete);
-    await page.screenshot({ path: j.out, omitBackground: j.transparent, clip: { x: 0, y: 0, width: j.size[0], height: j.size[1] } });
-  }
-  await browser.close();
-})();
+def horizontal(word_fill, byline_fill, ring_colours):
+    mark_h = MARK_TO_CAP * CAP
+    mx, my, scale = place_mark(0, 0, mark_h)
+    block = CAP + BYLINE_GAP * CAP + BYLINE_CAP  # wordmark cap top to byline baseline
+    top = (mark_h - block) / 2 + BLOCK_DROP * mark_h
+    tx = mark_h + TEXT_GAP * mark_h
+    word_d, word_ink = CAPRASIMO.text("CalmTeams", WORD_SIZE, tx, top + CAP, WORD_TRACKING)
+    by_d, by_ink = FIGTREE.text("by CalmCampus", BYLINE_SIZE, tx, top + block, BYLINE_TRACKING)
+    vb = outer_bounds((0, 0, mark_h, mark_h), word_ink, by_ink)
+    body = "\n  ".join(
+        [
+            mark(mx, my, scale, *ring_colours),
+            f'<path fill="{word_fill}" d="{word_d}"/>',
+            f'<path fill="{byline_fill}" d="{by_d}"/>',
+        ]
+    )
+    return svg_doc(vb, body)
+
+
+def stacked():
+    mark_h = STACK_MARK_TO_CAP * CAP
+    word_w = CAPRASIMO.text("CalmTeams", WORD_SIZE, 0, 0, WORD_TRACKING)[1][2]
+    by_w = FIGTREE.text("by CalmCampus", BYLINE_SIZE, 0, 0, BYLINE_TRACKING)[1][2]
+    cx = max(word_w, by_w, mark_h) / 2
+    mx, my, scale = place_mark(cx - mark_h / 2, 0, mark_h)
+    base = mark_h + STACK_GAP * mark_h + CAP
+    word_d, word_ink = CAPRASIMO.text("CalmTeams", WORD_SIZE, cx - word_w / 2, base, WORD_TRACKING)
+    by_base = base + STACK_BYLINE_GAP * CAP + BYLINE_CAP
+    by_d, by_ink = FIGTREE.text("by CalmCampus", BYLINE_SIZE, cx - by_w / 2, by_base, BYLINE_TRACKING)
+    vb = outer_bounds((cx - mark_h / 2, 0, cx + mark_h / 2, mark_h), word_ink, by_ink)
+    body = "\n  ".join(
+        [
+            mark(mx, my, scale, SAGE_300, SAGE, TERRACOTTA),
+            f'<path fill="{INK}" d="{word_d}"/>',
+            f'<path fill="{NEUTRAL_800}" d="{by_d}"/>',
+        ]
+    )
+    return svg_doc(vb, body)
+
+
+def mark_only(outer, inner, dot):
+    side = MARK_BOTTOM - MARK_TOP + 2 * PAD
+    return svg_doc((MARK_TOP - PAD, MARK_TOP - PAD, side, side), mark(0, 0, 1, outer, inner, dot))
+
+
+ICON_RX = 0.227  # corner radius, as a share of the side (iOS style; the sheet measures 0.227)
+ICON_SHARE = 0.59  # mark width, as a share of the side (as on the sheet)
+ICON_NUDGE = 0  # the sheet centres the mark in the icon
+
+
+def icon(side=512, rounded=True, share=ICON_SHARE, geometry=GEOMETRY):
+    scale = share * side / (MARK_BOTTOM - MARK_TOP)
+    x = side / 2 + ICON_NUDGE * side - 50 * scale
+    y = side / 2 - 50 * scale
+    rx = f' rx="{fmt(ICON_RX * side)}"' if rounded else ""
+    body = f'<rect width="{side}" height="{side}"{rx} fill="{INK}"/>\n  ' + mark(
+        x, y, scale, SAGE_300, CREAM, TERRACOTTA, geometry
+    )
+    return svg_doc((0, 0, side, side), body)
+
+
+# Small icon for 16 to 48 px: heavier rings and a bigger share, so no ring fills in and no gap closes.
+# Same outer edges as the big mark (both rings reach 94, the outer ring starts at 6); the dot's right
+# edge is still on the inner ring's centre line (74.5 + 15 = 64 + 25.5).
+SMALL = dict(outer=(50, 39, 10), inner=(64, 25.5, 9), dot=(74.5, 15))
+SMALL_SHARE = 0.74
+
+SVGS = {
+    "calmteams-mark.svg": mark_only(SAGE_300, SAGE, TERRACOTTA),
+    "calmteams-horizontal.svg": horizontal(INK, NEUTRAL_800, (SAGE_300, SAGE, TERRACOTTA)),
+    "calmteams-stacked.svg": stacked(),
+    # On near-black the sheet darkens the outer ring and lightens the inner one.
+    "calmteams-horizontal-dark.svg": horizontal(CREAM, NEUTRAL_300, (SAGE_700, SAGE, TERRACOTTA)),
+    "calmteams-horizontal-sage-mono.svg": horizontal(CREAM, CREAM, (CREAM, CREAM, CREAM)),
+    "calmteams-mark-outline-black.svg": mark_only(INK, INK, INK),
+    "calmteams-icon.svg": icon(),
+    "calmteams-icon-small.svg": icon(share=SMALL_SHARE, geometry=SMALL),
+}
+
+
+def og_svg():
+    """1200 by 630 share card: cream, a pale sage circle off the top right, a terracotta circle off the
+    bottom, and the horizontal lockup about 720 wide at x = 96, vertically centred. No other text."""
+    lock = SVGS["calmteams-horizontal.svg"]
+    vb = [float(v) for v in lock.split('viewBox="')[1].split('"')[0].split()]
+    width = 720
+    height = width * vb[3] / vb[2]
+    data = base64.b64encode(lock.encode()).decode()
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">'
+        f'<rect width="1200" height="630" fill="{CREAM}"/>'
+        f'<circle cx="1200" cy="-40" r="390" fill="{SAGE_300}"/>'
+        f'<circle cx="955" cy="605" r="95" fill="{TERRACOTTA}"/>'
+        f'<image x="96" y="{fmt((630 - height) / 2)}" width="{width}" height="{fmt(height)}" '
+        f'href="data:image/svg+xml;base64,{data}"/></svg>'
+    )
+
+
+RENDER = r"""
+import { createRequire } from "node:module";
+import fs from "node:fs";
+const req = createRequire(process.argv[2]);
+let pw; try { pw = req("@playwright/test"); } catch { pw = req("playwright"); }
+const { chromium } = pw;
+const jobs = JSON.parse(fs.readFileSync(process.argv[3], "utf8"));
+const b = await chromium.launch();
+for (const j of jobs) {
+  const p = await b.newPage({ viewport: { width: j.w, height: j.h }, deviceScaleFactor: 1 });
+  const src = "data:image/svg+xml;base64," + Buffer.from(j.svg).toString("base64");
+  await p.setContent(`<html><body style="margin:0;background:transparent"><img src="${src}" width="${j.w}" height="${j.h}" style="display:block"></body></html>`);
+  await p.waitForFunction(() => document.images[0].complete);
+  await p.screenshot({ path: j.out, omitBackground: true, clip: { x: 0, y: 0, width: j.w, height: j.h } });
+  await p.close();
+}
+await b.close();
 """
 
 
-def rasters(files, src, out, playwright):
-    from PIL import Image
-    tmp = pathlib.Path(tempfile.mkdtemp())
-    jobs = []
-    def job(svg_text, size, name, transparent=True):
-        jobs.append(dict(svg=svg_text, size=size, out=str(tmp / name), transparent=transparent))
-    for s in (16, 32, 48):
-        job(files["calmteams-icon-small.svg"], (s, s), f"small-{s}.png")
-    for s in (192, 512):
-        job(files["calmteams-icon.svg"], (s, s), f"icon-{s}.png")
-    job(src["app-icon"], (180, 180), "app-180.png", transparent=False)
-    job(src["og"], (1200, 630), "og.png", transparent=False)
-    (tmp / "jobs.json").write_text(json.dumps(jobs))
-    (tmp / "render.js").write_text(RENDER_JS)
-    subprocess.run(["node", str(tmp / "render.js"), playwright, str(tmp / "jobs.json")], check=True)
+def render(jobs):
+    with tempfile.TemporaryDirectory() as tmp:
+        script = pathlib.Path(tmp) / "render.mjs"
+        script.write_text(RENDER)
+        for j in jobs:
+            j["out"] = str(pathlib.Path(tmp) / j["name"])
+        (pathlib.Path(tmp) / "jobs.json").write_text(json.dumps(jobs))
+        subprocess.run(["node", str(script), PLAYWRIGHT, str(pathlib.Path(tmp) / "jobs.json")], check=True)
+        return {j["name"]: Image.open(j["out"]).copy() for j in jobs}
 
-    def save_png(img, name):
-        img.save(out / name, optimize=True)
-    save_png(Image.open(tmp / "small-32.png").convert("RGBA"), "calmteams-favicon-32.png")
-    save_png(Image.open(tmp / "small-48.png").convert("RGBA"), "calmteams-favicon-48.png")
-    save_png(Image.open(tmp / "icon-192.png").convert("RGBA"), "calmteams-favicon-192.png")
-    save_png(Image.open(tmp / "icon-512.png").convert("RGBA"), "calmteams-favicon-512.png")
-    save_png(Image.open(tmp / "app-180.png").convert("RGB"), "calmteams-app-icon-180.png")
-    og = Image.open(tmp / "og.png").convert("RGB").quantize(colors=128, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
-    save_png(og, "calmteams-og.png")
-    ico = [Image.open(tmp / f"small-{s}.png").convert("RGBA") for s in (48, 32, 16)]
-    ico[0].save(out / "calmteams-favicon.ico", format="ICO", sizes=[(48, 48), (32, 32), (16, 16)], append_images=ico[1:])
+
+def save_png(img, path, mode="RGBA"):
+    img.convert(mode).save(path, optimize=True)
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--fonts", type=pathlib.Path, required=True)
-    ap.add_argument("--playwright", help="path to a Node playwright package (for the PNGs and the ICO)")
-    ap.add_argument("--out", type=pathlib.Path,
-                    default=pathlib.Path(__file__).resolve().parents[2] / "demos" / "assets" / "calmteams")
-    a = ap.parse_args()
-    files, src = build(a.fonts, a.out)
-    if a.playwright:
-        rasters(files, src, a.out, a.playwright)
-    print("\n".join(sorted(p.name for p in a.out.iterdir())))
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, text in SVGS.items():
+        (OUT / name).write_text(text)
+    big, small = SVGS["calmteams-icon.svg"], SVGS["calmteams-icon-small.svg"]
+    jobs = [dict(name=f"fav{s}.png", svg=small if s <= 48 else big, w=s, h=s) for s in (16, 32, 48, 192, 512)]
+    jobs.append(dict(name="apple.png", svg=icon(side=180, rounded=False), w=180, h=180))
+    jobs.append(dict(name="og.png", svg=og_svg(), w=1200, h=630))
+    img = render(jobs)
+    for s in (32, 48, 192, 512):
+        save_png(img[f"fav{s}.png"], OUT / f"calmteams-favicon-{s}.png")
+    save_png(img["apple.png"], OUT / "calmteams-app-icon-180.png", "RGB")
+    og = img["og.png"].convert("RGB")
+    og.save(OUT / "calmteams-og.png", optimize=True)
+    if (OUT / "calmteams-og.png").stat().st_size > 120_000:
+        og.quantize(256).save(OUT / "calmteams-og.png", optimize=True)
+    ico = [img[f"fav{s}.png"].convert("RGBA") for s in (16, 32, 48)]
+    ico[2].save(OUT / "calmteams-favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48)], append_images=ico[:2])
+    print("wrote", len(SVGS), "SVGs, 7 rasters to", OUT.relative_to(ROOT))
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

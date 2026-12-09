@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 512 512" width="512" height="512"><title>CalmTeams by CalmCampus</title><rect width="512" height="512" rx="114.69" fill="#201e1d"/><circle cx="256" cy="256" r="144.29" fill="none" stroke="#ccdbb2" stroke-width="28.86"/><circle cx="320.93" cy="256" r="79.36" fill="none" stroke="#f5ead8" stroke-width="21.64"/><circle cx="364.22" cy="256" r="25.25" fill="#c67139"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img">
+  <title>CalmTeams by CalmCampus</title>
+  <rect width="512" height="512" rx="116.22" fill="#201e1d"/>
+  <g transform="translate(84.36 84.36) scale(3.43)">
+    <circle cx="50" cy="50" r="41" fill="none" stroke="#ccdbb2" stroke-width="6"/>
+    <circle cx="64" cy="50" r="27" fill="none" stroke="#f5ead8" stroke-width="6"/>
+    <circle cx="77" cy="50" r="14" fill="#c67139"/>
+  </g>
+</svg>

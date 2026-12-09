@@ -169,7 +169,7 @@ header .ct-lockup, main > .ct-foot { margin-left: auto; margin-right: auto; }
 main > .ct-foot { margin-top: 2.5rem; }
 /* On the narrowest phones the logo in the phone stays as tall as the text line it replaced, so the welcome
    screen does not scroll more than before. */
-@media (max-width: 360px) { .view .ct-lockup-phone { width: 88px; } }
+@media (max-width: 360px) { .view .ct-lockup-phone { width: 100px; } }
 /* Desktop is built to fit one screen above the disclaimer bar: the logo shares a line with "Demo, geen product
    van Liantis." and there is none at the end, so the page does not start to scroll. */
 @media (min-width: 1024px) {
