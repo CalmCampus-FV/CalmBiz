@@ -1,6 +1,6 @@
 # CalmBiz
 
-CalmBiz holds the CalmCampus demos and prototypes for companies (staff wellbeing, aimed at employers). There is one general demo (`/demo/`, no company name) and four company demos: BubblyDoo (`/bubblydoo/`), Liantis (`/for/liantis/`), Securex (`/for/securex/`) and Xerius (`/for/xerius/`). University demos live in [CalmCampus-FV/CalmUni](https://github.com/CalmCampus-FV/CalmUni), the website (including [calmcampus.app/companies/](https://calmcampus.app/companies/)) in [CalmCampus-FV/CalmWeb](https://github.com/CalmCampus-FV/CalmWeb), the iOS app in [CalmCampus-FV/CalmApp](https://github.com/CalmCampus-FV/CalmApp), and the research and design archive in [CalmCampus-FV/CalmCampus](https://github.com/CalmCampus-FV/CalmCampus).
+CalmBiz holds the CalmCampus demos and prototypes for companies (staff wellbeing, aimed at employers). There is one general demo (`/demo/`, no company name) and four company demos: BubblyDoo (`/bubblydoo/`), Liantis (`/for/liantis/`), Securex (`/for/securex/`) and Xerius (`/for/xerius/`). University demos live in [CalmCampus-FV/CalmUni](https://github.com/CalmCampus-FV/CalmUni), the website (including [calmcampus.app/companies/](https://calmcampus.app/companies/)) in [CalmCampus-FV/CalmWeb](https://github.com/CalmCampus-FV/CalmWeb), the iOS app in [CalmCampus-FV/CalmApp](https://github.com/CalmCampus-FV/CalmApp), and the research and design archive in [CalmCampus-FV/CalmApp](https://github.com/CalmCampus-FV/CalmApp) under `archive/`.
 
 ## Layout
 
