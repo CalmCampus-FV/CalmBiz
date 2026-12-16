@@ -24,10 +24,10 @@ Rules for demos and wording are in [AGENTS.md](AGENTS.md).
 
 ## Related repositories
 
-- [CalmApp](https://github.com/CalmCampus-FV/CalmApp): the iOS app
+- [CalmCampus](https://github.com/CalmCampus-FV/CalmCampus): the iOS app
 - [CalmWeb](https://github.com/CalmCampus-FV/CalmWeb): the website at calmcampus.app
 - [CalmUni](https://github.com/CalmCampus-FV/CalmUni): university demos
-- [CalmApp/archive](https://github.com/CalmCampus-FV/CalmApp/tree/main/archive): research and design archive
+- [CalmCampus/archive](https://github.com/CalmCampus-FV/CalmCampus/tree/main/archive): research and design archive
 
 ## Team
 
