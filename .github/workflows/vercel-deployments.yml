@@ -26,7 +26,8 @@ jobs:
   mirror:
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event.context == 'Vercel' && github.event.state == 'success')
+      (github.event.context == 'Vercel' && github.event.state == 'success' &&
+      github.event.sender.login == 'vercel[bot]')
     runs-on: ubuntu-latest
     permissions:
       deployments: write
@@ -66,7 +67,23 @@ jobs:
               return data.total_count > 0;
             }
 
+            // Only https URLs on Vercel hosts are accepted as deployment links.
+            function isVercelUrl(value) {
+              try {
+                const u = new URL(value);
+                return u.protocol === 'https:' &&
+                  (u.hostname === 'vercel.com' || u.hostname.endsWith('.vercel.com') ||
+                   u.hostname.endsWith('.vercel.app'));
+              } catch (e) {
+                return false;
+              }
+            }
+
             async function mirror(sha, targetUrl) {
+              if (!isVercelUrl(targetUrl)) {
+                core.warning(`skip ${String(sha).slice(0, 7)}: target URL is not a Vercel URL`);
+                return;
+              }
               const production = (await isOnMain(sha)) && !(await hasPreviewComments(sha));
               const environment = production ? 'Production' : 'Preview';
 
@@ -100,6 +117,10 @@ jobs:
 
             if (context.eventName === 'status') {
               const p = context.payload;
+              if (!p.sender || p.sender.login !== 'vercel[bot]') {
+                core.warning('status was not created by the Vercel integration; skipping');
+                return;
+              }
               await mirror(p.sha, p.target_url);
               return;
             }
@@ -136,7 +157,8 @@ jobs:
                 owner, repo, ref: sha, per_page: 100,
               });
               const ok = statuses
-                .filter(s => s.context === 'Vercel' && s.state === 'success')
+                .filter(s => s.context === 'Vercel' && s.state === 'success' &&
+                  s.creator && s.creator.login === 'vercel[bot]')
                 .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
               if (ok.length) found.push({ sha, url: ok[0].target_url, at: ok[0].created_at });
             }
