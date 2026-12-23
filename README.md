@@ -2,6 +2,10 @@
 
 [![CI](https://github.com/CalmCampus-FV/CalmBiz/actions/workflows/ci.yml/badge.svg)](https://github.com/CalmCampus-FV/CalmBiz/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=CalmCampus-FV_CalmBiz&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=CalmCampus-FV_CalmBiz)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=CalmCampus-FV_CalmBiz&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=CalmCampus-FV_CalmBiz)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=CalmCampus-FV_CalmBiz&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=CalmCampus-FV_CalmBiz)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=CalmCampus-FV_CalmBiz&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=CalmCampus-FV_CalmBiz)
 
 Company demos and prototypes for **CalmCampus**, a weekly wellbeing check-in that takes less than a minute and keeps every answer on the phone. This repository is for staff wellbeing demos aimed at employers.
 
